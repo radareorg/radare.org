@@ -1,0 +1,950 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="make.v">
+<title>R2 Advent Calendar</title>
+<style>
+/* index.css - R2 advent calendar, terminal flavour */
+
+:root {
+  --bg: #080c11;
+  --bg-soft: #0e151d;
+  --ink: #cfdae6;
+  --dim: #6a7c8e;
+  --faint: #35434f;
+  --accent: #9ed8ff;
+  --accent-dim: #3d7ea8;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+               "DejaVu Sans Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 520px at 50% -12%, #132430 0%, transparent 65%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+  padding: clamp(18px, 4vw, 56px) clamp(10px, 3vw, 40px) clamp(40px, 8vw, 96px);
+}
+
+pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+}
+
+.page {
+  --fs: clamp(4px, 1.5vw, 17px);
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 26px);
+}
+
+/* ------------------------------------------------------------------ banner */
+
+.masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.banner {
+  color: #fff;
+  font-size: clamp(4.4px, 1.35vw, 15px);
+  line-height: 1.12;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.32);
+  overflow-x: auto;
+  max-width: 100%;
+  padding-bottom: 2px;
+}
+
+.hint,
+.status {
+  color: var(--dim);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  margin: 0;
+  text-align: center;
+  text-transform: lowercase;
+}
+
+.status b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------- door grid */
+
+.grid {
+  --cols: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), max-content);
+  justify-content: center;
+  gap: clamp(8px, 1.4vw, 16px) clamp(6px, 1.2vw, 16px);
+  font-size: var(--fs);
+  line-height: 1.08;
+}
+
+.door {
+  appearance: none;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #5f7488;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: color 0.18s ease, transform 0.18s ease, text-shadow 0.18s ease;
+}
+
+.door.is-open {
+  color: var(--accent);
+  text-shadow: 0 0 9px rgba(158, 216, 255, 0.28);
+}
+
+.door.is-open .door-art {
+  animation: reveal 0.55s ease-out both;
+}
+
+.door.is-locked {
+  color: var(--faint);
+}
+
+.door:is(:hover, :focus-visible) {
+  color: var(--ink);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.door:active { transform: translateY(0); }
+
+.door.is-wobble {
+  animation: wobble 0.32s ease-in-out;
+}
+
+.shine-char {
+  --shine-duration: 1.2s;
+  animation: shine var(--shine-duration) ease-in-out var(--shine-delay);
+}
+
+.banner .shine-char {
+  --shine-duration: 2s;
+  animation-iteration-count: infinite;
+}
+
+@keyframes shine {
+  42%, 58% {
+    color: #fff;
+    text-shadow: 0 0 0.22em #fff, 0 0 0.6em rgba(255, 255, 255, 0.72);
+  }
+}
+
+@keyframes reveal {
+  from { opacity: 0; filter: blur(4px); transform: translateY(6px) scale(0.94); }
+  65%  { opacity: 1; filter: none; transform: translateY(-2px) scale(1.04); }
+  to   { opacity: 1; filter: none; transform: none; }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-3px); }
+  75%      { transform: translateX(3px); }
+}
+
+/* --------------------------------------------------------- talk bubble -- */
+
+.talk {
+  grid-column: 1 / -1;
+  contain: inline-size;
+  min-width: 0;
+}
+
+.talk-top,
+.talk-bottom {
+  color: var(--accent-dim);
+  line-height: 1;
+  overflow: hidden;
+}
+
+.talk-body {
+  margin-inline: 0.5ch calc(0.5ch + var(--talk-trailing-space, 0px));
+  border-inline: 1px solid var(--accent-dim);
+  background: var(--bg-soft);
+  padding: 0.5rem 0.75rem;
+}
+
+.talk-body > div {
+  font-size: clamp(12px, 1.5vw, 14px);
+  line-height: 1.5;
+  min-block-size: 1lh;
+  overflow-wrap: anywhere;
+}
+
+.talk-body a,
+.talk-body strong { color: var(--accent); }
+
+.talk-video {
+  float: right;
+  border: 1px solid var(--accent-dim);
+  margin: 0 0 0.25rem 0.5rem;
+  padding: 0 0.5ch;
+}
+
+.talk-description { clear: both; }
+.talk-description p { margin: 0 0 0.5em; }
+.talk-description p:last-child { margin-bottom: 0; }
+.talk-description pre { overflow-x: auto; }
+
+/* --------------------------------------------------------------- snow --- */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  color: #fff;
+  font-size: var(--size, 1em);
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(207, 218, 230, 0.35);
+  animation: snow-fall var(--fall, 10s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  from { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+  to   { transform: translate3d(var(--drift, 0vw), 110vh, 0) rotate(180deg); }
+}
+
+/* --------------------------------------------------------- bigger window */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  place-items: center;
+  padding: clamp(12px, 4vw, 48px);
+  background: rgba(4, 7, 10, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+.modal.is-open { display: grid; }
+
+.modal-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--accent-dim);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--dim);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.modal-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal-close {
+  appearance: none;
+  border: 1px solid var(--faint);
+  border-radius: 2px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.modal-art {
+  color: var(--accent);
+  font-size: clamp(7px, 1.05vw, 13px);
+  line-height: 1.1;
+  overflow: auto;
+  max-width: min(80vw, 900px);
+  max-height: 70vh;
+}
+
+/* -------------------------------------------------------------- responsive */
+
+@media (max-width: 560px) {
+  .page { --fs: clamp(5px, 2.7vw, 12px); }
+  .grid { --cols: 2; }
+}
+
+@media (max-width: 340px) {
+  .page { --fs: clamp(6px, 4vw, 13px); }
+  .grid { --cols: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .shine-char {
+    animation-duration: var(--shine-duration) !important;
+    animation-delay: 0ms;
+  }
+
+  .banner .shine-char { animation-name: none; }
+  .snow { display: none; }
+}
+
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <pre class="banner" id="banner" aria-hidden="true"></pre>
+    <p class="hint">h j k l to move &middot; click, enter or space to open &middot; esc to close details &middot; r to reset</p>
+  </header>
+
+  <section class="grid" id="grid" aria-label="Advent calendar">
+    <section class="talk" id="talk" aria-labelledby="talk-title" hidden>
+      <pre class="talk-top" aria-hidden="true"></pre>
+      <div class="talk-body"></div>
+      <pre class="talk-bottom" aria-hidden="true"></pre>
+    </section>
+  </section>
+
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <noscript>
+    <p class="hint">this calendar needs javascript enabled.</p>
+  </noscript>
+</main>
+
+<script>
+const CALENDAR_ART = ".--[0x20261201]>---------------------------------------------------------------.\n|     ____  _____     ___  ____ __  __ ____ ___  __ ______             *       |\n|    |  _ \\|___  \\   /   \\|    \\  \\/  |  __|   \\|  |      |   ____  +._|_.+    |\n|    |    \u003c/ ____|  | \"   |  |  )     |  _||  , '  |_    _|   2026  _,'T',_    |\n|    |_/\\__\\___,_|  |_|___|____/\\____/|____|__|.___| |__|           '  *  '    |\n'------------------------------------------------------------------------------'\n __________________  __________________  __________________  __________________\n| 1                || 2                || 3                || 4                |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|__________________||__________________||__________________||__________________|\n __________________  __________________  __________________  __________________\n| 5                || 6                || 7                || 8                |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|__________________||__________________||__________________||__________________|\n __________________  __________________  __________________  __________________\n| 9                || 10               || 11               || 12               |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|__________________||__________________||__________________||__________________|\n __________________  __________________  __________________  __________________\n| 13               || 14               || 15               || 16               |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|__________________||__________________||__________________||__________________|\n __________________  __________________  __________________  __________________\n| 17               || 18               || 19               || 20               |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|__________________||__________________||__________________||__________________|\n __________________  __________________  __________________  __________________\n| 21               || 22               || 23               || 24               |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|                  ||                  ||                  ||                  |\n|__________________||__________________||__________________||__________________|\n";
+const BUBBLE_TEMPLATE = "  ______|\\____________________________________________________________________\n | Author: {author}                                       {video} |\n | Title: {title} |\n\n | {description} |\n |____________________________________________________________________________|\n";
+const SPRITES = {
+  "01": "      ____\n     /  oo\\_  \n     \\    /  /\n    .'===('./\n   /     |) \\\n   \\        /\n '\",''' :, '''\",'\n",
+  "02": "      ___\n     |___|\n   ___/ \\___\n  |___| |___|\n     ___/ \\___\n    |___| |___|\n",
+  "03": "\n (_, _____ ,_)\n   \\/     \\/\n    |()_()|\n    /'___'\\\n   /       \\\n (_'       '_)\n",
+  "04": "  ______________\n |_r2_______|_x_|\n |              |\n | [0x0420]> px |\n | 7f23 03d5 .. |\n | fc6f baa9 .. |\n |______________|\n",
+  "05": "  ___________\n |  | |    | \\ \n |  |_|____|  |\n |  ________  |\n | | ______ | |\n | | ______ | |\n | | ______ | |\n '-'--------'-'\n",
+  "06": "  .   .      .\n' .  o  o  o  . '\n   __|__|__|__  .\n. |           |\n  | ESIL ARCH | .\n' |___________|\n     |  |  |   .\n . ' o  o  o '  .\n",
+  "07": "          RIP\n    dc  _   _\n   ds  /___/.|\n  ds  /___//||\n ds  /___// ||\nds  /___//| ||\n   /   // | ||\n",
+  "08": "\nBU!   \\_/\n  _  (º º)  _\n   \\/ 'w' \\/\n --|   |   |--\n --| R | 2 |--\n  _/\\_ | _/\\_\n      '-'\n",
+  "09": "            . +\"\n     . \\_\\+/.\\|\u003c\n   .+\\'X\\\\/'\\'|\n_\\/.\\/'|  |  _|\n//\\\\  _|  | (00)\n _|  (01) |\n(10)     _|\n        (11)\n",
+  "10": "   beep   beep\n      _________\nboop |.------. |\n     ||      | |\n     || r2>  | |\n    _|`------' |\n   / oºoºoº    |\n   `-----------'\n",
+  "11": "   ___     *\n  |   |  ___   *\n  |---| |   |\n  |'''| |---|\n  |   '.|_''| *\n  \\       ) '.__\n   '-----'      )\n *       '-----`\n",
+  "12": "    _________\n   (_R2__(__=|\n  (_ASM__(____|__\n (_/ ___. / ___. /\n  / ===- : ===  /\n / = -- : == - /\n/______/______|'\n'-----__------'\n",
+  "13": "____    _______\n__.'|  /_tcp_.'|\n | _L__L___  | |\n | |\\__>8\u003c_\\_|/\n_|/||\\__\\\\__\\\n   \\||  ||  |\n    \\|__||__|\n\n",
+  "14": "     .-----.\n   {},_;    \\\n      /_,_._,\\\n /)  {________}\n//   (   (')(')\n\\\\____',=   Y ;=\n \\ ____ /\"---'\n  U º  U º\n",
+  "15": "        _\\\\    \\,-\n         _\\\\   /_ \n          .\\'_//\n(@)______o_/,_\u003c \n  '-_      O  /\\\n     \"-_       |\n        '-__,_/  \n",
+  "16": "     _----,  \n   ,/----'. ' \n  *'       '   .-,\n      ._     _/  |\n   (\\__)'---'===/\n    \\__ _____ _|\n(\\_____X_____X__,\n `-------------- \n",
+  "17": "       _____\n(_)   /.---.\\\n |   _||___||_\n |E /-' ---  Y|\n    |  XOR   || \n _' |________|' -\n  _    _____  _\n   --      --\n",
+  "18": "      __,___   *\n *  ,',  .  ',   \n   /,/ ____ * \\\n  | U /___/\\   |\n  ,  ,|___||,  ;\n   \\.,'\"'  , ;/  \"\n \" /`--------'\\ .'\n . ',._______.'\n",
+  "19": "     ,----.\n    / O  O \\ \n   | .____, | \n ___\\_    _/___\n(___' >º\u003c  '__))\n    |  º   | \n  _-' ____ '-__\n (__,''   ':__))\n",
+  "20": "     )\\\n    /  \\\n    \\,&/\n     _|,\n    |,'|  ___\n    U (|_/ __)\n.-'(.__ )  \\\n\\__________/\n",
+  "21": "     *\n .   /\\  .   *\n,   / *\\   \n   /*   \\ /\\   *\n* /__  __/ .\\ '\n    ,|| /____\\\n \"'*  ,   ||,\n *      '\"    *\n",
+  "22": "\n_\\|    /\\    |/_\n   ___/  \\___\n  '.        .'\n>   ':    :'   \u003c\n    /  ..  \\\n_. '_.'  '._' ._\n/|            |\\\n",
+  "23": "       _(b _ (  ,\n      . º '  \"\". O\n      _o'       ':\n      #|  ___\n  .___||_|__|| _*&\n  |_     __  ||===\n /// _  //\\\\_| \\ _\n///_(o)_\\\\//__c|_O\n",
+  "24": "  .'\" ';.\n (___/--.)\n  {.---. }  .log\n  / ^ ^ \\\\, \n  \\'--' //:\\.\n   >;-.\u003c \\;\\\\'.\n, |/  '\\|----' ,\"\n \"   \"\n"
+};
+const TALKS = {
+  "01": "\u003cb>Radare2 WebServer\u003c/b> by \u003ca href=\"https://github.com/trufae\">pancake\u003c/a>\n\nIn this very first Radare Advent 2026 demo we start r2's built-in HTTP server on localhost, discover the session, and drive it from curl, the WebUI, and model tool calls — all through one `/cmd` endpoint. Covers port selection, GET vs POST, JSON with jq, and Basic/Bearer auth. No r2mcp or r2ai needed.\n\nWatch in \u003ca href=\"https://www.youtube.com/watch?v=nWc7DCnoO9k\">YouTube\u003c/a>.\n",
+  "02": "\u003cb>A Sleigh Ride Through Binary Analysis\u003c/b> by \u003ca href=\"https://github.com/0verflowme\">potato\u003c/a>\n\n\n\nWatch in \u003ca href=\"\">YouTube\u003c/a>.\n\n",
+  "03": "\u003cb>From honeypot to pseudocode: ITO + Radare2 + Reflow\u003c/b> by Malware Quintans\n\nITO (Internet Threat Observatory) collects what honeypot sensors capture and puts Radare2 and the Reflow decompiler right next to each sample. In 8 minutes we follow one hard-coded address in an ARM Mirai binary from strings and xrefs to pseudocode, disassembly and graph, then export the session to continue in local Radare2. https://ito.mlw.re \n",
+  "04": "\u003cb>Augmented Reversing with R3\u003c/b> by \u003ca href=\"https://github.com/marioballano\">nullsub\u003c/a>\n\nFunctions stack up as neon towers, calls streak like Tron light-cycles, entropy hums round the skyline, and the binary writes its own synthwave score. Pick a target, **JACK IN**, then fly it like a drone through Blade Runner streets — flat screen or a Quest 3 on your face. Under the neon it's the real thing: exact call graph, control-flow walk, pseudo-C in a synced Inspector. Come see what reversing looks like in 2077.\n"
+};
+
+</script>
+<script>
+// make.v inlines the calendar, day sprites, and talk notes before this script.
+(function () {
+  'use strict';
+
+  var CONFIG = {
+    year: 2026,
+    month: 12,
+    days: 24,
+    doorWidth: 18,      // interior width, in characters
+    doorHeight: 9,      // interior lines, first one holds the day number
+    snowFlakes: 0,      // 0 = size the snow with the viewport
+    bypassLocks: true,  // false = only open a door from December onward
+    snow: true,         // falling asterisks, off automatically for reduced motion
+    storageKey: 'r2advent-2026'
+  };
+
+  var SPRITE_AREA = CONFIG.doorHeight - 1;
+  var bubbleLines = toLines(BUBBLE_TEMPLATE);
+
+  /* ------------------------------------------------------------ helpers -- */
+
+  function toLines(text) {
+    if (typeof text !== 'string' || text === '') return [];
+    return text.replace(/\r\n?/g, '\n').replace(/\s+$/, '').split('\n');
+  }
+
+  function dayKey(day) {
+    return day < 10 ? '0' + day : String(day);
+  }
+
+  function spriteFor(day) {
+    var raw = SPRITES[dayKey(day)];
+    return raw && raw.trim() ? toLines(raw) : null;
+  }
+
+  function talkFor(day) {
+    return (TALKS[dayKey(day)] || '').trim();
+  }
+
+  function gridColumns(button) {
+    return Number(window.getComputedStyle(button.parentElement).getPropertyValue('--cols'));
+  }
+
+  function fitsInline(art) {
+    if (!art.length || art.length > SPRITE_AREA) return false;
+    for (var i = 0; i < art.length; i++) {
+      if (art[i].length > CONFIG.doorWidth) return false;
+    }
+    return true;
+  }
+
+  /* ------------------------------------------------------------- ascii --- */
+
+  function frame(rows) {
+    var width = CONFIG.doorWidth;
+    var border = '_'.repeat(width);
+    var body = rows.map(function (row) {
+      return '|' + row.slice(0, width).padEnd(width) + '|';
+    });
+    return [' ' + border].concat(body, '|' + border + '|').join('\n');
+  }
+
+  function doorRows(day, opened) {
+    var rows = Array(CONFIG.doorHeight).fill('');
+    rows[0] = ' ' + day;
+    if (!opened || SPRITE_AREA < 1) return rows;
+
+    var art = spriteFor(day);
+    if (!art || !fitsInline(art)) {
+      art = [art ? '< bigger window >' : '* no gift yet *'];
+    }
+
+    var artWidth = 0;
+    for (var line of art) artWidth = Math.max(artWidth, line.length);
+    var top = 1 + Math.floor((SPRITE_AREA - art.length) / 2);
+    var left = ' '.repeat(Math.max(0, Math.floor((CONFIG.doorWidth - artWidth) / 2)));
+    for (var i = 0; i < art.length; i++) {
+      rows[top + i] = left + art[i];
+    }
+    return rows;
+  }
+
+  /* ------------------------------------------------------------- state --- */
+
+  var state = new Set();
+  var buttons = new Map();
+  var statusEl = null;
+  var statusTimer = null;
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(CONFIG.storageKey);
+      if (!raw) return;
+      var days = JSON.parse(raw);
+      if (!Array.isArray(days)) return;
+      days.forEach(function (day) {
+        day = Number(day);
+        if (day >= 1 && day <= CONFIG.days) state.add(day);
+      });
+    } catch (err) {
+      /* file:// or disabled storage: just start empty */
+    }
+  }
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(CONFIG.storageKey, JSON.stringify(Array.from(state)));
+    } catch (err) {
+      /* ignore */
+    }
+  }
+
+  function isUnlocked(day) {
+    if (CONFIG.bypassLocks) return true;
+    return Date.now() >= new Date(CONFIG.year, CONFIG.month - 1, day).getTime();
+  }
+
+  /* -------------------------------------------------------------- ui ----- */
+
+  function defaultStatus() {
+    var open = state.size;
+    var text = '<b>' + open + '</b> / ' + CONFIG.days + ' doors open';
+    if (open === CONFIG.days) text += ' &middot; that is the whole calendar, enjoy!';
+    return text;
+  }
+
+  function setStatus(html) {
+    if (statusEl) statusEl.innerHTML = html;
+  }
+
+  function updateStatus() {
+    if (statusTimer) {
+      clearTimeout(statusTimer);
+      statusTimer = null;
+    }
+    setStatus(defaultStatus());
+  }
+
+  function flash(html) {
+    setStatus(html);
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = setTimeout(updateStatus, 2600);
+  }
+
+  function wobble(el) {
+    el.classList.remove('is-wobble');
+    void el.offsetWidth; /* restart the animation */
+    el.classList.add('is-wobble');
+    el.addEventListener('animationend', function handler() {
+      el.classList.remove('is-wobble');
+      el.removeEventListener('animationend', handler);
+    });
+  }
+
+  function paint(day) {
+    var button = buttons.get(day);
+    if (!button) return;
+
+    var opened = state.has(day);
+    var unlocked = isUnlocked(day);
+
+    button.classList.toggle('is-open', opened);
+    button.classList.toggle('is-locked', !opened && !unlocked);
+    button.setAttribute('aria-expanded', String(talkFor(day) ? button === talkDoor : opened));
+    button.querySelector('.door-art').textContent = frame(doorRows(day, opened));
+
+    var label = 'Day ' + day;
+    if (opened) label += ', opened';
+    else if (!unlocked) label += ', locked until December ' + day;
+    button.setAttribute('aria-label', label);
+  }
+
+  function onDoorClick(event) {
+    var button = event.currentTarget;
+    var day = Number(button.dataset.day);
+    var opened = state.has(day);
+
+    if (!opened) {
+      if (!isUnlocked(day)) {
+        wobble(button);
+        flash('day ' + day + ' opens on december ' + day + ', ' + CONFIG.year);
+        return;
+      }
+      state.add(day);
+      saveState();
+      paint(day);
+      updateStatus();
+    }
+
+    var notes = talkFor(day);
+    if (button === talkDoor) {
+      closeTalk();
+    } else if (notes) {
+      openTalk(button, day, notes);
+    } else {
+      closeTalk();
+      var art = opened && spriteFor(day);
+      if (art && !fitsInline(art)) openModal(day, art);
+    }
+  }
+
+  function build() {
+    var grid = document.getElementById('grid');
+    if (!grid) return;
+
+    var fragment = document.createDocumentFragment();
+    for (var day = 1; day <= CONFIG.days; day++) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'door';
+      button.dataset.day = String(day);
+      if (talkFor(day)) button.setAttribute('aria-controls', 'talk');
+
+      var art = document.createElement('pre');
+      art.className = 'door-art';
+      button.appendChild(art);
+
+      button.addEventListener('click', onDoorClick);
+      button.addEventListener('mouseenter', shineOnHover);
+      buttons.set(day, button);
+      fragment.appendChild(button);
+    }
+    grid.appendChild(fragment);
+
+    for (var painted = 1; painted <= CONFIG.days; painted++) paint(painted);
+    updateStatus();
+  }
+
+  /* --------------------------------------------------------- talk bubble -- */
+
+  var talk = null;
+  var talkDoor = null;
+
+  function appendTalkText(host, text) {
+    var tokens = /<a href="(https?:\/\/[^"\s]+)">([^<]+)<\/a>|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*\n]+)\*\*|(https?:\/\/[^\s<>]+)/gi;
+    var offset = 0;
+    for (var match of text.matchAll(tokens)) {
+      host.append(text.slice(offset, match.index));
+      var href = match[1] || match[4] || match[6];
+      var node = document.createElement(href ? 'a' : 'strong');
+      node.textContent = match[2] || match[3] || match[5] || match[6];
+      if (href) node.href = href;
+      host.append(node);
+      offset = match.index + match[0].length;
+    }
+    host.append(text.slice(offset));
+  }
+
+  function openTalk(button, day, notes) {
+    closeTalk();
+    var paragraphs = notes.split(/\n(?:[ \t]*\n)+/);
+    var heading = paragraphs[0].match(/^(?:<b>(.*?)<\/b>|\*\*(.*?)\*\*)\s+by\s+(.+)$/i);
+    var fields = { title: document.createElement('strong'), description: document.createElement('div') };
+    fields.title.id = 'talk-title';
+    fields.title.textContent = heading ? heading[1] || heading[2] : 'Day ' + day;
+    fields.description.className = 'talk-description';
+
+    if (heading) {
+      fields.author = document.createElement('span');
+      appendTalkText(fields.author, heading[3]);
+      paragraphs.shift();
+    }
+
+    for (var paragraph of paragraphs) {
+      var video = paragraph.match(/^(?:Video:\s*(https?:\/\/\S+)|\[Watch Video\]\((https?:\/\/[^\s)]+)\))$/i);
+      if (video && !fields.video) {
+        fields.video = document.createElement('a');
+        fields.video.className = 'talk-video';
+        fields.video.href = video[1] || video[2];
+        fields.video.textContent = 'Watch Video >';
+      } else {
+        var p = document.createElement('p');
+        appendTalkText(p, paragraph);
+        fields.description.append(p);
+      }
+    }
+
+    var art = spriteFor(day);
+    if (art && !fitsInline(art)) {
+      var pre = document.createElement('pre');
+      pre.textContent = art.join('\n');
+      fields.description.append(pre);
+    }
+
+    var body = talk.querySelector('.talk-body');
+    body.replaceChildren();
+    for (var line of bubbleLines.slice(1, -1)) {
+      var row = document.createElement('div');
+      var parts = line.trim().slice(1, -1).trim().split(/\{(\w+)\}/);
+      for (var i = 0; i < parts.length; i++) {
+        row.append(i % 2 ? fields[parts[i]] || '' : parts[i]);
+      }
+      body.append(row);
+    }
+
+    talkDoor = button;
+    button.setAttribute('aria-expanded', 'true');
+    talk.hidden = false;
+    placeTalk();
+  }
+
+  function placeTalk() {
+    if (!talkDoor) return;
+
+    var columns = gridColumns(talkDoor);
+    var day = Number(talkDoor.dataset.day);
+    var last = buttons.get(Math.min(CONFIG.days, Math.ceil(day / columns) * columns));
+    if (last.nextElementSibling !== talk) last.after(talk);
+
+    var doorRect = talkDoor.getBoundingClientRect();
+    if (!doorRect.width) return;
+    var talkRect = talk.getBoundingClientRect();
+    var cellWidth = doorRect.width / (CONFIG.doorWidth + 2);
+    var top = bubbleLines[0];
+    var bottomLine = bubbleLines[bubbleLines.length - 1];
+    var startInset = Math.max(0, top.search(/\S/) - bottomLine.search(/\S/));
+    var endInset = Math.max(0, bottomLine.trimEnd().length - top.trimEnd().length);
+    var pointer = top.trim().match(/[^_]+/)[0];
+    var width = Math.max(startInset + pointer.length + endInset, Math.floor((talkRect.width + 0.01) / cellWidth));
+    talk.style.setProperty('--talk-trailing-space', Math.max(0, talkRect.width - width * cellWidth) + 'px');
+    var center = doorRect.left + doorRect.width / 2 - talkRect.left;
+    var ruleEnd = width - endInset;
+    var left = Math.min(ruleEnd - pointer.length, Math.max(startInset, Math.floor(center / cellWidth)));
+    talk.querySelector('.talk-top').textContent = ' '.repeat(startInset) + '_'.repeat(left - startInset)
+      + pointer + '_'.repeat(ruleEnd - left - pointer.length) + ' '.repeat(endInset);
+
+    var bottom = bottomLine.trim();
+    talk.querySelector('.talk-bottom').textContent = bottom[0] + bottom[1].repeat(width - 2) + bottom[bottom.length - 1];
+  }
+
+  function closeTalk() {
+    if (!talkDoor) return;
+    if (talk.contains(document.activeElement)) talkDoor.focus();
+    talkDoor.setAttribute('aria-expanded', 'false');
+    talk.hidden = true;
+    talkDoor = null;
+  }
+
+  /* --------------------------------------------------------- big window -- */
+
+  var modal = null;
+  var modalDoor = null;
+
+  function ensureModal() {
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.setAttribute('aria-labelledby', 'sprite-title');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML =
+      '<div class="modal-frame">' +
+        '<div class="modal-bar">' +
+          '<span class="modal-title" id="sprite-title"></span>' +
+          '<button type="button" class="modal-close" aria-label="Close">[x] close</button>' +
+        '</div>' +
+        '<pre class="modal-art"></pre>' +
+      '</div>';
+
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) closeModal();
+    });
+    modal.querySelector('.modal-close').addEventListener('click', closeModal);
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  function openModal(day, art) {
+    var dialog = ensureModal();
+    modalDoor = buttons.get(day);
+    dialog.querySelector('.modal-title').textContent = 'sprites/' + dayKey(day) + '.txt';
+    dialog.querySelector('.modal-art').textContent = art.join('\n');
+    dialog.classList.add('is-open');
+    dialog.querySelector('.modal-close').focus();
+  }
+
+  function closeModal() {
+    if (!modalDoor) return;
+    modal.classList.remove('is-open');
+    modalDoor.focus();
+    modalDoor = null;
+  }
+
+  function resetDoors() {
+    closeModal();
+    closeTalk();
+    state.clear();
+    saveState();
+    for (var day of buttons.keys()) paint(day);
+    updateStatus();
+  }
+
+  /* ------------------------------------------------------------- banner -- */
+
+  function paintBanner() {
+    var el = document.getElementById('banner');
+    if (!el) return;
+
+    if (!CALENDAR_ART) {
+      el.remove();
+      return;
+    }
+
+    var out = [];
+    var lines = toLines(CALENDAR_ART);
+    for (var i = 0; i < lines.length; i++) {
+      out.push(lines[i]);
+      if (/^'---/.test(lines[i])) break; /* only the title box, not the grid */
+    }
+    el.textContent = out.join('\n');
+    shineText(el, true);
+  }
+
+  /* --------------------------------------------------------------- snow -- */
+
+  function renderSnow() {
+    if (!CONFIG.snow) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var host = document.createElement('div');
+    host.className = 'snow';
+    host.setAttribute('aria-hidden', 'true');
+
+    var count = CONFIG.snowFlakes > 0
+      ? CONFIG.snowFlakes
+      : Math.round(Math.min(80, Math.max(18, window.innerWidth / 20)));
+    for (var i = 0; i < count; i++) {
+      var flake = document.createElement('div');
+      flake.className = 'flake';
+      flake.textContent = '*';
+      flake.style.left = (Math.random() * 100).toFixed(2) + '%';
+      flake.style.setProperty('--size', (0.5 + Math.random() * 0.9).toFixed(2) + 'em');
+      flake.style.setProperty('--drift', (Math.random() * 14 - 7).toFixed(1) + 'vw');
+      flake.style.setProperty('--fall', (7 + Math.random() * 11).toFixed(1) + 's');
+      flake.style.setProperty('--delay', (-Math.random() * 18).toFixed(1) + 's');
+      flake.style.opacity = (0.22 + Math.random() * 0.5).toFixed(2);
+      host.appendChild(flake);
+    }
+
+    document.body.appendChild(host);
+  }
+
+  function shineOnHover(event) {
+    shineText(event.currentTarget.querySelector('.door-art'));
+  }
+
+  function shineText(element, repeat) {
+    var text = element.textContent;
+    var lines = text.split('\n').map(function (line) { return Array.from(line); });
+    var columns = Math.max(...lines.map(function (line) { return line.length; }));
+    var columnDelay = (repeat ? 1800 : 950) / Math.max(1, columns - 1);
+    var fragment = document.createDocumentFragment();
+    var lastDelay = -1;
+    var lastGlyph = null;
+
+    lines.forEach(function (glyphs, row) {
+      if (row) fragment.append('\n');
+      glyphs.forEach(function (glyph, column) {
+        if (/\s/.test(glyph)) {
+          fragment.append(glyph);
+          return;
+        }
+
+        var span = document.createElement('span');
+        var delay = Math.round(column * columnDelay + row * 24);
+        span.className = 'shine-char';
+        span.textContent = glyph;
+        span.style.setProperty('--shine-delay', delay + 'ms');
+        fragment.append(span);
+        if (delay > lastDelay) {
+          lastDelay = delay;
+          lastGlyph = span;
+        }
+      });
+    });
+
+    if (!lastGlyph) return;
+    if (!repeat) {
+      lastGlyph.addEventListener('animationend', function () {
+        if (element.contains(lastGlyph)) element.textContent = text;
+      }, { once: true });
+    }
+    element.replaceChildren(fragment);
+  }
+
+  /* ----------------------------------------------------------- keyboard -- */
+
+  function moveDoorFocus(key) {
+    var door = document.activeElement;
+    if (door === document.body) {
+      var first = buttons.get(1);
+      if (first) first.focus();
+      return;
+    }
+    if (!door.classList.contains('door')) return;
+
+    var day = Number(door.dataset.day);
+    var columns = gridColumns(door);
+    var column = (day - 1) % columns;
+    if (key === 'h' && column === 0) return;
+    if (key === 'l' && column === columns - 1) return;
+
+    var offset = { h: -1, j: columns, k: -columns, l: 1 }[key];
+    var next = buttons.get(day + offset);
+    if (next) next.focus();
+  }
+
+  function init() {
+    statusEl = document.getElementById('status');
+    talk = document.getElementById('talk');
+    loadState();
+    paintBanner();
+    build();
+    renderSnow();
+    window.addEventListener('resize', placeTalk);
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeModal();
+        closeTalk();
+        return;
+      }
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+
+      var key = event.key.toLowerCase();
+      if (key === 'r' && !event.repeat) {
+        resetDoors();
+      } else if (!modalDoor && /^[hjkl]$/.test(key)) {
+        event.preventDefault();
+        moveDoorFocus(key);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
+
