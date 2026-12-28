@@ -1,0 +1,47 @@
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="windows" fill="currentColor" stroke="none"><path d="M2 4l8-1v8H2zm10-1.3L22 1v10H12zM2 13h8v8l-8-1zm10 0h10v10l-10-1.7z"/></g>
+<g id="darwin" fill="currentColor" stroke="none"><path d="M16 1q0 5-5 5 0-4 5-5M20 8q-5 4 1 9c-4 9-6 4-9 4s-5 5-9-5C0 7 6 5 10 7c3 2 5-3 10 1"/></g>
+<g id="linux"><path d="M7 9C7-1 17-1 17 9l4 9-3 4H6l-3-4zM8 20q4-16 8 0M10 9l2 1 2-1M10 6v.5m4-.5v.5"/></g>
+<g id="unix"><rect x="1" y="3" width="22" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></g>
+<g id="r2js"><use href="#Languages"/></g>
+<g id="copy"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></g>
+<g id="Decompilers"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 2l-4 20"/></g>
+<g id="Debugging"><rect x="6" y="6" width="12" height="15" rx="6"/><path d="M9 6 6 2m9 4 3-4M2 7l4 4h12l4-4M2 15h4m12 0h4M2 22l5-4m15 4-5-4m-5-7v10"/></g>
+<g id="Interfaces"><rect x="2" y="3" width="20" height="16" rx="2"/><path d="M2 8h20M8 8v11M6 22h12"/></g>
+<g id="Languages"><path d="M9 2H7q-2 0-2 3v4l-3 3 3 3v4q0 3 2 3h2m6 0h2q2 0 2-3v-4l3-3-3-3V5q0-3-2-3h-2"/></g>
+<g id="Architectures"><path d="M5 5h14v14H5zM10 10h4v4h-4zM9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/></g>
+<g id="Analysis"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6M6 10h8m-4-4v8"/></g>
+<g id="Extensions"><path d="M3 3h7a3 3 0 1 1 5 0h6v7a3 3 0 1 0 0 5v6H3z"/></g>
+<g id="Tools"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></g>
+</defs>
+</svg>
+<header><nav>
+<a href="https://radare.org/"><img src="data:image/png;base64,LOGO" alt="radare2"></a>
+<strong>r2pm</strong>
+<a href="https://book.rada.re/">Book ↗</a>
+<a href="https://github.com/radareorg/radare2-pm">GitHub ↗</a>
+</nav></header>
+<main>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" placeholder="Search packages…" aria-label="Search packages">
+<kbd>/</kbd></label>
+<div id="filters"></div>
+<div class="row"><div id="types"><label><input type="checkbox" id="plugins"> Plugins</label><label><input type="checkbox" id="programs"> Programs</label></div><output aria-live="polite"></output>
+<select aria-label="Sort packages"><option>Recommended</option><option>Name A–Z</option><option>Name Z–A</option></select></div>
+<div id="grid"></div>
+<p hidden id="empty">No matching packages. <button>Clear filters</button></p>
+</main>
+<dialog><button id="close" aria-label="Close">×</button><div></div></dialog>
+<div role="status"></div>
+<template id="card">
+<article>
+  <div class="icon"><svg viewBox="0 0 24 24"><use/></svg></div>
+  <h2><button class="open" aria-haspopup="dialog"></button></h2>
+  <small></small><span class="stars"></span>
+  <p></p>
+  <div class="meta"><span class="kind"></span><span class="platforms"></span></div>
+  <button class="copy"><code></code><svg viewBox="0 0 24 24"><use href="#copy"/></svg></button>
+</article>
+</template>
