@@ -2,8 +2,8 @@ const $ = selector => document.querySelector(selector);
 const packages = JSON.parse($('#packages').textContent);
 const recipes = new Map();
 for (const line of $('#recipes').textContent.split('\n')) {
-  const [name, kind, url, deps, needs] = line.split('\t');
-  if (name) recipes.set(name, {kind, url, deps, needs});
+  const [name, url, deps, needs] = line.split('\t');
+  if (name) recipes.set(name, {url, deps, needs});
 }
 const platformNames = {darwin:'macOS', windows:'Windows', linux:'Linux', unix:'Unix', r2js:'r2js'};
 const plugins = $('#plugins');
@@ -12,17 +12,7 @@ const featured = Object.keys(stars).filter(name => stars[name] === 5);
 const icons = new Map(images.filter(path => /^img\/[^/]+$/.test(path))
   .map(path => [path.slice(4, path.lastIndexOf('.')), path]));
 const aliases = {r2angr: 'angr', 'r2angr-io': 'angr', r2iaito: 'iaito', r2zword: 'zword', r2yara: 'yara'};
-// The r2pm search output has no category field.
-const categories = {
-  Decompilers: /decompil|pseudocode/i,
-  Debugging: /debug|frida|tracing|gdb|lldb|instrumentation/i,
-  Interfaces: /\b(gui|ui|tui|ide|qt)\b|frontend|user interface|visualiz/i,
-  Languages: /r2pipe|bindings?|language plugin|scripting/i,
-  Architectures: /disassembl|assembler|arch plugin|processor|cpu/i,
-  Analysis: /analy|yara|signature|symbol|pattern|emulat|parser|detection|\bai\b/i,
-  Extensions: /plugin|extension/i,
-  Tools: /./
-};
+const categories = [...new Set(packages.map(pkg => pkg.category).filter(Boolean))].sort();
 const search = $('input[type=search]');
 const sort = $('select');
 const dialog = $('dialog');
@@ -74,7 +64,7 @@ function details(pkg) {
   recipe.href = 'https://github.com/radareorg/radare2-pm/blob/master/db/' + encodeURIComponent(pkg.name);
   recipe.textContent = 'Package recipe ↗';
   panel.append(recipe);
-  for (const path of images.filter(path => path.startsWith('img/' + pkg.name + '_screenshots/')).sort()) {
+  for (const path of images.filter(path => path.startsWith('img/' + pkg.name + '/')).sort()) {
     const link = document.createElement('a');
     link.href = path;
     const img = new Image();
@@ -92,15 +82,14 @@ for (const pkg of packages) {
   const {name, desc} = pkg;
   Object.assign(pkg, recipes.get(name));
   pkg.text = (name + ' ' + desc).toLowerCase();
-  pkg.group = Object.keys(categories).find(key => categories[key].test(pkg.text));
-  if (name === 'dq') pkg.group = 'Decompilers';
+  pkg.type ||= 'Other';
   pkg.systems = (pkg.platforms || []).map(os => platformNames[os] || os).join(', ');
   pkg.rank = featured.includes(name) ? featured.indexOf(name) : featured.length;
   const card = pkg.card = $('#card').content.firstElementChild.cloneNode(true);
-  card.dataset.group = pkg.group;
+  card.dataset.group = pkg.category || '';
   // Prefer package-specific artwork, then the parent project's logo.
   const icon = icons.get(name) || icons.get(aliases[name] || name.split('-')[0]);
-  card.querySelector('use').setAttribute('href', '#' + pkg.group);
+  card.querySelector('use').setAttribute('href', '#' + (document.getElementById(pkg.category) ? pkg.category : 'Tools'));
   if (icon) {
     const img = new Image();
     img.alt = '';
@@ -117,9 +106,9 @@ for (const pkg of packages) {
   }
   card.querySelector('.open').textContent = name;
   card.querySelector('.open').onclick = () => details(pkg);
-  card.querySelector('small').textContent = pkg.group;
+  card.querySelector('small').textContent = pkg.category || 'Uncategorized';
   card.querySelector('p').textContent = desc;
-  card.querySelector('.kind').textContent = pkg.kind || 'Package';
+  card.querySelector('.kind').textContent = pkg.type;
   const systems = card.querySelector('.platforms');
   systems.title = pkg.systems;
   systems.setAttribute('aria-label', pkg.systems);
@@ -148,8 +137,8 @@ function render() {
   const types = [];
   if (plugins.checked) types.push('Plugin');
   if (programs.checked) types.push('Program');
-  const matches = packages.filter(pkg => (group === 'All' || pkg.group === group)
-    && (!types.length || types.includes(pkg.kind))
+  const matches = packages.filter(pkg => (group === 'All' || pkg.category === group)
+    && (!types.length || types.includes(pkg.type))
     && query.every(word => pkg.text.includes(word)));
   matches.sort((a, b) => {
     const az = a.name.localeCompare(b.name);
@@ -175,7 +164,7 @@ function render() {
     button.setAttribute('aria-pressed', button.textContent === group);
 }
 
-for (const category of ['All', ...Object.keys(categories)]) {
+for (const category of ['All', ...categories]) {
   const button = document.createElement('button');
   button.textContent = category;
   button.onclick = () => { group = category; render(); };

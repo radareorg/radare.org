@@ -2,10 +2,10 @@ Run `make` in pm with an initialized r2pm database (`r2pm -U`).
 Deploy index.html and any optional artwork under img/.
 
 - `img/iaito.jpg` replaces the category icon.
-- `img/iaito_screenshots/01.jpg`, `02.jpg`, etc. appear in package details.
+- `img/iaito/01.jpg`, `02.jpg`, etc. appear in package details.
 
 Use the exact package name and simple filenames (letters, digits, dot,
-plus, dash or underscore). JPG, PNG, SVG and WebP files are supported.
+plus, dash or underscore). Use JPG files only.
 Screenshots sort by filename. Run make again after adding images.
 
 Edit ../star.json to assign editorial ratings from 1 to 5. Five-star packages

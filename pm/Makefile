@@ -13,7 +13,7 @@ index.html: r2pm.json
 	@set -e; { \
 		cat head.html style.css; \
 		echo '</style>'; \
-		sed "s|LOGO|$$(base64 < img/logo.png | tr -d '\n')|" body.html; \
+		sed "s|LOGO|$$(base64 < img/logo.jpg | tr -d '\n')|" body.html; \
 		echo '<script type="application/json" id="packages">'; \
 		sed 's/</\\u003c/g' r2pm.json; \
 		echo '</script><script type="text/plain" id="recipes">'; \
@@ -23,9 +23,9 @@ index.html: r2pm.json
 		echo '</script><script>'; \
 		echo "const stars ="; cat star.json; echo ";"; \
 		echo 'const images = ['; \
-		for file in img/*.* img/*_screenshots/*.*; do \
+		for file in img/*.jpg img/*/*.jpg; do \
 			case "$$file" in *[!a-zA-Z0-9_./+-]*) continue;; esac; \
-			case "$$file" in *.jpg|*.png|*.webp|*.svg) echo "\"$$file\",";; esac; \
+			test -f "$$file" && echo "\"$$file\","; \
 		done; \
 		echo '];'; \
 		cat catalog.js; \

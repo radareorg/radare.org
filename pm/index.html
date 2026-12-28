@@ -43,7 +43,7 @@ article { --accent:#ffbd39; position:relative; display:grid; padding:21px; grid-
 .icon { grid-row:1/3; justify-content:center; width:52px; height:52px; border-radius:12px; color:var(--accent); background:color-mix(in srgb,currentColor 13%,#191919) }
 .icon svg { width:30px }
 .icon img { width:100%; height:100%; object-fit:contain; border-radius:inherit }
-.icon :is([src="img/r2dec.png"], [src="img/radius2.png"], [src="img/radare2.png"], [src="img/r2renef.svg"]) { background:#eee; padding:3px }
+.icon :is([src="img/r2dec.jpg"], [src="img/radius2.jpg"], [src="img/radare2.jpg"], [src="img/r2renef.jpg"]) { background:#eee; padding:3px }
 h2 { font-size:21px; margin:0; line-height:1.35; letter-spacing:-.025em }
 .open { text-align:left }
 .open:after { content:''; position:absolute; inset:0 }
@@ -102,7 +102,7 @@ dialog article { grid-template-rows:none }
 dl { display:grid; grid-template-columns:auto 1fr; gap:10px 18px; font-size:14px; border-block:1px solid var(--line); padding-block:16px }
 dt { color:var(--muted) }
 dd { margin:0; overflow-wrap:anywhere }
-.icon img[src="img/yara.png"] { background:white; padding:3px }
+.icon img[src="img/yara.jpg"] { background:white; padding:3px }
 @media(max-width:550px) {
   main { padding-top:16px }
   #types { width:100% }
@@ -131,7 +131,7 @@ dd { margin:0; overflow-wrap:anywhere }
 </defs>
 </svg>
 <header><nav>
-<a href="https://radare.org/"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdgAAADHCAMAAACN8LJRAAACeVBMVEX////e3d34+Pjk4+Pf3t53dXUpJSaioaE6Njegnp78/Pzn5+fd3NzV1NXMzMzU09Tb2tv39/e/vb5UUVFcWVplYmNtamt1c3N+fHyHhIWOjI2XlZaqqKm0s7PAvr/Kycnf39/r6ur19fUlISIjHyAmIiP09PR2dHRTUFAxLS5IREViYGCIhoeura2vrq4kICEuKis7NzhHQ0ReW1xraGmDgYGPjY6bmZqnpqazsrLMy8vY19fx8PHT0tKUkpJYVVYnIyRhX1+YlpYsKCk4NDVEQUJQTU5bWFlnZGVzcHGJh4iUkpOrqaq3trbBwMDo6Ojy8fH6+vri4uKTkZFDQEFAPD3S0dEwLS1KR0hXVFVdWltkYWJqZ2hxbm+EgoKMioqNi4yQjo+Vk5SamJjDwsLOzc5oZmZNSkqnpaV5dndZVlcvLC3v7+/p6el0cnOLiYnz8/M3NDT+/v50cXLc29xOSkspJiadm5z9/f3Z2dk8ODnt7e1JRkfCwcHa2to1MjPR0NDl5eU8OTqzsbJIRUZ4dXaKiIjy8vI2MzSRj4+lo6Tj4uOFg4OtrKwvKyxPS0xGQ0M5NTatq6v29vbLysq+vb28u7tLSEmysLHPzs5FQkJ7eHlmY2QrJyjw8PBRTk89Ojs0MDF8enotKSrQz8/s6+s+OzsqJifGxcVCPj/5+flgXV6HhYa4trfm5uY1MTJyb3BjYGGGhIR9e3uZl5doZWXHxse7urrX1tZPTE3T09Pu7u4yLi+5uLnh4eGhoKD49/hVUVJpZ2dCP0Dq6epbWFienJ0oJCWWlJVwbm6op6fs7OzEw8OAfX6xr7Dl5OS1tLS2tbVhXl6o0x63AAAHYUlEQVR4AezBuw2AUAwEsCOE3/4Lvw2oQEphO/wHAAAAAAAAAAAAAAAAgC1D1J7P0MeZEeq6n7zoxZ79x1ZZ3XEcf5+2MrTFTZmwQcFRF4mJ26hui0vEYBqEISqtk7GhwZHgEKlzpVnttgYt09nBLka62YVN5ZchCJTOjYShDLOySiZzc5lL7BysK40zm7K1lDgrHWlovLS0vX2+h9tzHz/vP/i3JK98vjl5LhG6wJ0K59ovfJvUutj19tbY0//8LRNZ3WTnmkNgPc/lc9TjYbn8nTcnuyMTHac7z53qyHudDNGnO+lbrnOuM9f9cZo71dF89+IXft8ZPiu45jBY4egJT7DTnXOtnKW8i9zv2lOHHbBLXU8vX+X2FTn3rz+duNG5+rBY7bC+WH3Bljj3BwapsHH6NgPsgOWPb5ib03O/3daxN+wtvMS5/354z2z305FgNcD6ZfUGu8QdPM5QFbl9r6UGa2/m42llvazLgQHWP2sPrPXxNP+jvyKFnmdWR0kt4WVnfc8RypMpORtsqdtNiu25oPEb7lFGOrFCFkM16bndpF7HL93csjixTr00ENYPjZqU7GpdbEFxw7sMq2f5a/ka0pDWaoAtHV3PsOvKqnCP4Dmx+oStdNuI0E6Ofech/LbAkZwTqwHWjdpCtD7S/cADeO03L2itvmAfdBuJ2raWVVVkbDlj84JltcNelP0U0Zu8oaImc1kdwbLaYcufxNSOh79NBubGBc1qh11ldIUnFm3Allj9w37fYe5ATQWmxOof9rFc7K3/wbfwmFjtnxRXT8XQ1S29sjdnDuv4gjHhfzw0L9a1ErmWqqqsu1ufBeieMa0az2mthsUWHCZ611ZxckXXPQD8+OICws/dG+Za/cOO20P0OgDW7SgCoHZqJrDuDpPVP2w7hj4JQOMbpQA0P4YhsXqFXXcjhl69H4CG7G4ADtyCIbH6hM3aiaGONfS0/DoADuVhSKw+YTsw1Xt8j60A4GAdhsTqEfYZTB2Cnuqz6Okn6zAkVn+wd2HqGk739WwA2g9hT6x22LKnMeXo7YZKAMbdGxjrikxktX95uvLnmMqmt3VzANgZFmvZroZM/Bndvtgl+FoshZUQ3FobMnOt9sWe9Af70EYMaa1+YYtf8XcGsjAkVr+n+FZsVfN+t1djSEfYK2yVR1jaMCRWr7Dz8jH1P5LKJ4TyYsBqh03cjaluksqqDID1i+M/WKyQMwC3qSaSmv+VEWed/lpzrJ9MqROWYuq46Snmf63NMVmrfbE5mJq3maQchrRWr7DHPoalNRhg/bK2xYrV/nvsaixlk1xJ5Ygd4cuaj8fpCNsXi8PQ1RMPkNzhEVsrMVurHbYNQ1+9hTN6U6yGvJ5ils8ievdwZnPTz7ornkfYDntyNpHLr+7/N9LNWh5PVjssxblE7fbFnNlSsYYD2/UwUZtAn9aLNZjHE2R3OyL1o1n06fX0sW5eWR7vJ5MddvbGaiLVn/FysQYEy8frlhKhScvoW6NYQ4Kd+TwRajlCv2Y8LdZgHk9A0VqG354u+nXTuWe9Q0+m1GEZ8zOG2xPX07/F5561SazD+IFuxvLltQyrogOkvbziV5p0hIe1WGr/U8hwevK6Ss7Slzl3lWutw18srJzypXpS7sJ9K0lv5f/ce1xrjQDL4Xd/uIIU21AxgOtqsQZ2ioFHX9i4iVTKPb6mkbO36Bwd4b06wpEXC4nEmIldDNl3x82pZ4Bum6K1BrdYoH3O+aUM3rLNn5jDgO31z3pQa7UuFkjwzRd/W8uALVw//XMM0uIcz6y33bVLa7UvFjj5+ZatX6vjbG2adP6qtkFdafW91oVaq22xSSUSFG+9+VNdfycpN2/TlP2/ZqhGa63hwgL19bTdv39LQXneqmt2dn+v5tXWutW80WT4G2INAhbgERYAu7kJrseQWEOC9Z9YBXvn6wsJo+J/txJ+WWRIT3VuG0UQ7VhbsUmw/kpcNTsQ2sIlo3toBStawYo2BFjRCla0ghVtsLCiFayBtjyGtIKFxFLRBgQrWsGKNnxY0QpWtIJNpr0zYFrBGmjfCptWsAbaRTGkFSwkqkQbAKxoBStawYo2FFjRCla04cOKVrAG2ktiSCtYSDQFRStY0QpWtIHAilawohWsaIOFFa1gDbTvLIgfrWAh8Y/OkGgFK1rBijYQWNHGGFa0ghWtYEWbwwezBJ3bt28NgpaXK668Q4v1Rzutc3uwqxWsaMOHFa1gRRsrWNEKVrThw4pWsDbaHQHTCtZA+5nQaQUr2v6wov1swLSCNdBOCJdWsKINH1a0cYUVbb5gvdJeEQrt2ii0OagBaCm7IvelQH6Kf2lLq2BFm2mwohWsaH3D7p9Pv54rwd59fyG5kjrRDprDb/f9grQ083HSWFnz+7SumREsmfboibifYq1WsAbammcyiTYLlSLtrRNqgvxkEX9Y0QrWQLssGNoH0/kq5lrS0p/fZoQqS9An/U/+3x4cCwAAAAAM8reexa7qAwAAAAAAAAAAAAAAAAAQ0Ee1kbQb4kYAAAAASUVORK5CYII=" alt="radare2"></a>
+<a href="https://radare.org/"><img src="data:image/jpeg;base64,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" alt="radare2"></a>
 <strong>r2pm</strong>
 <a href="https://book.rada.re/">Book ↗</a>
 <a href="https://github.com/radareorg/radare2-pm">GitHub ↗</a>
@@ -159,312 +159,312 @@ dd { margin:0; overflow-wrap:anywhere }
 </article>
 </template>
 <script type="application/json" id="packages">
-[{"name":"acr","desc":"ACR autoconf replacement","platforms":["unix"],"binary":false,"supported":true},{"name":"adi","desc":"SwiftUI disassembly and decompilation GUI for radare2","platforms":["darwin"],"binary":false,"supported":true},{"name":"agc","desc":"AGC disassembly module for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"androguard","desc":"Androguard Android APK analysis tool","platforms":["unix"],"binary":false,"supported":true},{"name":"angr","desc":"Radare2 frontend for the angr binary analysis framework","platforms":["unix"],"binary":false,"supported":true},{"name":"apktool","desc":"APK decompiler and recompiler","platforms":["unix"],"binary":false,"supported":true},{"name":"armthumb","desc":"Tiny ARM Thumb disassembler for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"asahi","desc":"Disassembler plugin for Apple M1 GPU","platforms":["unix"],"binary":false,"supported":true},{"name":"asciibird","desc":"ASCII art Flappy Bird game","platforms":["unix"],"binary":false,"supported":true},{"name":"atombios","desc":"AtomBIOS disassembler and analyzer for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"avarice","desc":"Avarice AVR JTAG gdbserver bridge","platforms":["unix"],"binary":false,"supported":true},{"name":"axml2xml","desc":"AXML to XML converter","platforms":["unix"],"binary":false,"supported":true},{"name":"ba2","desc":"Beyond Architecture 2 disassembler plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"baksmali","desc":"Baksmali DEX to smali converter","platforms":["unix"],"binary":false,"supported":true},{"name":"baleful","desc":"Baleful VM disassembler and analyzer for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"bcl","desc":"BaseCall DNA sequence disassembler and analyzer for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"bearssl","desc":"Command-line Gemini client","platforms":["unix"],"binary":false,"supported":true},{"name":"bin-md380fw","desc":"MD380 firmware loader for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"blackfin","desc":"BlackFin architecture plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"blessr2","desc":"Bless-based TUI for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"capstone-next","desc":"Capstone disassembler library (next branch)","platforms":["unix"],"binary":false,"supported":true},{"name":"capstone-v4","desc":"Capstone disassembler library v4","platforms":["unix"],"binary":false,"supported":true},{"name":"capstone-v5","desc":"Capstone disassembler library v5","platforms":["unix"],"binary":false,"supported":true},{"name":"cfabric","desc":"Fast C Fabric Compiler","platforms":["unix"],"binary":false,"supported":true},{"name":"chita","desc":"Exploiting helper tool","platforms":["unix"],"binary":false,"supported":true},{"name":"clemency","desc":"Radare2 plugin for cLEMENCy architecture","platforms":["unix"],"binary":false,"supported":true},{"name":"decai","desc":"LLM-based decompiler for radare2 using r2js","platforms":["windows","unix"],"binary":false,"supported":true},{"name":"dex2jar","desc":"DEX to JAR converter","platforms":["unix"],"binary":false,"supported":true},{"name":"dextra","desc":"Dextra tool from Jonathan Levin","platforms":["unix"],"binary":false,"supported":true},{"name":"dirtycow","desc":"DirtyCOW exploit IO plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"dlang","desc":"D language symbol demangler plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"dq","desc":"Radare2 DQ-mpiler","platforms":["unix"],"binary":false,"supported":true},{"name":"dwarf-parser","desc":"DWARF parser library","platforms":["unix"],"binary":false,"supported":true},{"name":"dwarf-writer","desc":"Write reversing tool symbols into DWARF files","platforms":["unix"],"binary":false,"supported":true},{"name":"emscripten","desc":"Emscripten C/C++ compiler to asm.js/WASM","platforms":["unix"],"binary":false,"supported":true},{"name":"esil2reil","desc":"Convert ESIL expressions to REIL snippets","platforms":["unix"],"binary":false,"supported":true},{"name":"esilburner","desc":"Burn asm.emu results into comments (MIPS oriented)","platforms":["unix"],"binary":false,"supported":true},{"name":"esilsolve","desc":"Z3 theorem prover for symbolic execution with ESIL","platforms":["unix"],"binary":false,"supported":true},{"name":"evm","desc":"Ethereum VM disassembler, analyzer, IO and debugger plugins for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"frida","desc":"Frida dynamic instrumentation framework and tools","platforms":["unix"],"binary":false,"supported":true},{"name":"fs-squash","desc":"Read-only SquashFS filesystem support for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"ggpack","desc":"Thimbleweed Park ggpack data file reader/editor for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"gguf","desc":"GGUF binary parser for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"ghidra","desc":"Ghidra reverse engineering suite","platforms":["unix"],"binary":false,"supported":true},{"name":"ghidra-r2webserver","desc":"Ghidra plugin for radare2 communication","platforms":["unix"],"binary":false,"supported":true},{"name":"gmni","desc":"Command-line Gemini client","platforms":["unix"],"binary":false,"supported":true},{"name":"gn","desc":"Generator for Ninja build files","platforms":["unix"],"binary":false,"supported":true},{"name":"gnuboy","desc":"Game Boy emulator","platforms":["unix"],"binary":false,"supported":true},{"name":"goresym","desc":"Import symbols from GoReSym into radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"groovy","desc":"Groovy programming language","platforms":["unix"],"binary":false,"supported":true},{"name":"gtkaml","desc":"GtkAml transpiler","platforms":["unix"],"binary":false,"supported":true},{"name":"hexagon","desc":"Hexagon QDSP6 analysis plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"iaito","desc":"C++/Qt GUI for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"ilspycmd","desc":"DotNet Decompiler","platforms":["unix"],"binary":false,"supported":true},{"name":"imcat","desc":"Display PNG images in terminal","platforms":["unix"],"binary":false,"supported":true},{"name":"insert_dylib","desc":"Insert dylib into Mach-O for macOS","platforms":["unix"],"binary":false,"supported":true},{"name":"io-ewf","desc":"EWF forensic image loader for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"iometa","desc":"Extract C++ class RTTI on ARM64 Darwin kernel","platforms":["unix"],"binary":false,"supported":true},{"name":"ios-kernelcache","desc":"iOS kernelcache loader for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"ipsw","desc":"iOS/macOS research Swiss Army Knife","platforms":["unix"],"binary":false,"supported":true},{"name":"iref","desc":"Instruction reference manual command-line tool","platforms":["unix"],"binary":false,"supported":true},{"name":"jadx","desc":"JADX Java decompiler","platforms":["unix"],"binary":false,"supported":true},{"name":"jaguar-gpu","desc":"Jaguar GPU assembly support for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"java2dex","desc":"Java to DEX converter","platforms":["unix"],"binary":false,"supported":true},{"name":"jtool","desc":"Jtool from Jonathan Levin","platforms":["unix"],"binary":false,"supported":true},{"name":"kaitai-struct-compiler","desc":"Kaitai Struct compiler command-line tool","platforms":["unix"],"binary":false,"supported":true},{"name":"keystone","desc":"Keystone assembler plugins for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"keystone-lib","desc":"Keystone assembler library","platforms":["unix"],"binary":false,"supported":true},{"name":"koboldcpp","desc":"Language model server","platforms":["unix"],"binary":false,"supported":true},{"name":"ksv","desc":"Kaitai Struct visualizer","platforms":["unix"],"binary":false,"supported":true},{"name":"ldid2","desc":"LDID2 fork for signing iOS binaries","platforms":["unix"],"binary":false,"supported":true},{"name":"libdwarf","desc":"Libdwarf library from git","platforms":["unix"],"binary":false,"supported":true},{"name":"libmc7","desc":"MC7 bytecode disassembler for Siemens PLC","platforms":["unix"],"binary":false,"supported":true},{"name":"libuing","desc":"Libui-ng portable native GUI library for C","platforms":["unix"],"binary":false,"supported":true},{"name":"libuing-static","desc":"Libui-ng portable native GUI library for C (static)","platforms":["unix"],"binary":false,"supported":true},{"name":"lief","desc":"LIEF binary plugins for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"llama.cpp","desc":"Advanced open-source language model implementation","platforms":["unix"],"binary":false,"supported":true},{"name":"llamafile","desc":"Distribute and run LLMs with a single file","platforms":["unix"],"binary":false,"supported":true},{"name":"m32c","desc":"M32C disassembler plugin from GNU binutils for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"m68k-net","desc":"M68K disassembler and analyzer for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"machoke","desc":"CFG-based fuzzy hash for malware classification","platforms":["unix"],"binary":false,"supported":true},{"name":"mai","desc":"My Artificial Intelligence Toolkit","platforms":["unix"],"binary":false,"supported":true},{"name":"mai-vim","desc":"Integrate Mai with Vim","platforms":["unix"],"binary":false,"supported":true},{"name":"mc6809","desc":"Motorola MC6809 disassembler for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"md32","desc":"Support for the MD32 architecture","platforms":["unix"],"binary":false,"supported":true},{"name":"meson","desc":"Meson build system for Ninja","platforms":["unix"],"binary":false,"supported":true},{"name":"metame","desc":"Metamorphic code engine for arbitrary executables","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"miasm","desc":"Python reverse engineering framework","platforms":["unix"],"binary":false,"supported":true},{"name":"microblaze","desc":"MicroBlaze microprocessor assembly support for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"mlc-llm","desc":"Universal LLM deployment engine with ML compilation","platforms":["unix"],"binary":false,"supported":true},{"name":"mn103","desc":"Panasonic MN10300 / AM33 architecture plugin (GNU binutils opcode table)","platforms":["unix"],"binary":false,"supported":true},{"name":"modality","desc":"Plugin to integrate angr with radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"msil","desc":"MSIL disassembler for radare2 (work in progress)","platforms":["unix"],"binary":false,"supported":true},{"name":"muon","desc":"Pure C reimplementation of Meson","platforms":["unix"],"binary":false,"supported":true},{"name":"mzip","desc":"Minimal ZIP implementation with multiple compression algorithms","platforms":["unix"],"binary":false,"supported":true},{"name":"ninja","desc":"Ninja build system","platforms":["unix"],"binary":false,"supported":true},{"name":"nios","desc":"Altera Nios embedded processor disassembly support for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"os9","desc":"OS-9 module plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"pcap","desc":"PCAP packet capture file support for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"pen","desc":"Pen TCP port load balancer and bouncer","platforms":["unix"],"binary":false,"supported":true},{"name":"pickledec","desc":"Pickle decompiler for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"pimp","desc":"Triton-based plugin for concolic execution in radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"poke","desc":"GNU Poke tool and library for r2poke","platforms":["unix"],"binary":false,"supported":true},{"name":"ppcdisasm","desc":"Tiny PowerPC disassembler plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"psosvm","desc":"PSOSVM disassembler for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"pwm","desc":"Print world map command","platforms":["unix"],"binary":false,"supported":true},{"name":"python","desc":"Set up Python virtual environment for r2pm","platforms":["windows","unix"],"binary":false,"supported":true},{"name":"qjs","desc":"QuickJS bytecode arch, assembler, pseudo and bin plugins","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"r0","desc":"Minimal hexadecimal editor and disassembler","platforms":["unix"],"binary":false,"supported":true},{"name":"r2-copilot","desc":"r2-copilot an MCP using r2pipe with focus on CTF challenges","platforms":["unix"],"binary":false,"supported":true},{"name":"r2-lua53","desc":"Lua 5.3 disassembler, analyzer and bin parser plugins for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2-symbol-importer","desc":"Import C types, function signatures and constants from headers","platforms":["unix"],"binary":false,"supported":true},{"name":"r2addrline","desc":"DWARF parser library","platforms":["unix"],"binary":false,"supported":true},{"name":"r2afen","desc":"Plugin to rename expressions in radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2agent","desc":"AI-powered reverse engineering assistant for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2ai","desc":"Native AI plugin for radare2","platforms":["windows","unix"],"binary":true,"supported":true},{"name":"r2ai-docker","desc":"Docker setup for r2ai","platforms":["unix"],"binary":false,"supported":true},{"name":"r2analyze","desc":"Connect radare2 with Intezer malware analysis platform","platforms":["unix"],"binary":false,"supported":true},{"name":"r2angr","desc":"Use ANGR decompiler in radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2angr-io","desc":"ANGR IO plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-lua","desc":"Native Lua API bindings for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-perl","desc":"Native Perl API bindings for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-python","desc":"Native Python API bindings for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-python-ctypes","desc":"Native radare2 API bindings for Python using ctypes","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-python-swig","desc":"Native Python API bindings for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-vala","desc":"Vala interface files for radare2 libraries","platforms":["unix"],"binary":false,"supported":true},{"name":"r2apktool","desc":"APK decompiler alternative to apktool","platforms":["unix"],"binary":false,"supported":true},{"name":"r2au","desc":"Audio support for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2b-lua","desc":"Native Lua SWIG bindings","platforms":["unix"],"binary":false,"supported":true},{"name":"r2book","desc":"Radare2 book as a plugin","platforms":["unix"],"binary":false,"supported":true},{"name":"r2com","desc":"COM object identification plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2commodore","desc":"CBM Basic support for radare2 (C64, VIC-20, PET, ...)","platforms":["unix"],"binary":false,"supported":true},{"name":"r2con","desc":"Official radare2 conference","platforms":["unix"],"binary":false,"supported":true},{"name":"r2crash","desc":"Crash log parser","platforms":["unix"],"binary":false,"supported":true},{"name":"r2d2","desc":"GPT-4 interface plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2dec","desc":"Latest r2dec decompiler using QuickJS","platforms":["windows","unix"],"binary":true,"supported":true},{"name":"r2dec-duk","desc":"Old r2dec decompiler using DukTape","platforms":["unix"],"binary":false,"supported":true},{"name":"r2decomp","desc":"V decompiler for x86-64 and ARM64 in radare2 (pd:vd)","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"r2diaphora","desc":"Diaphora binary diffing tool for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2discord","desc":"Discord Rich Presence for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker","desc":"Radare2 Docker image on Ubuntu","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-386","desc":"Radare2 Docker image on Debian i386","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-amd64","desc":"Radare2 Docker image on Debian amd64","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-arm64","desc":"Radare2 Docker image on Debian arm64","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-armv6","desc":"Radare2 Docker image on Debian armv6","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-armv7","desc":"Radare2 Docker image on Debian armv7","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-ppc64le","desc":"Radare2 Docker image on Debian ppc64le","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-s390x","desc":"Radare2 Docker image on Debian s390x","platforms":["unix"],"binary":false,"supported":true},{"name":"r2doom","desc":"Doom port for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2elisa","desc":"Conversational shell for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2env","desc":"Multiple radare2 environment tool","platforms":["unix"],"binary":false,"supported":true},{"name":"r2fas","desc":"FASM .fas symbolic debug information loader for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2flutch","desc":"Decrypt iOS applications using r2frida","platforms":["unix"],"binary":false,"supported":true},{"name":"r2flutter","desc":"Flutter and Dart support for radare2","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2forwiroh","desc":"Share r2 sessions over Forwiroh with r2fw","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"r2frida","desc":"Use Frida from radare2 via r2frida:// URI","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2frida-codeshare","desc":"r2js plugin to browse and inject Frida codeshare scripts","platforms":["unix"],"binary":false,"supported":true},{"name":"r2frida-objection","desc":"Use objection Frida scripts from r2frida","platforms":["unix"],"binary":false,"supported":true},{"name":"r2frida-precompiled","desc":"r2frida IO plugin","platforms":["windows","unix"],"binary":false,"supported":true},{"name":"r2garlic","desc":"Garlic DEX/Dalvik decompiler plugin for radare2","platforms":["windows","unix"],"binary":true,"supported":true},{"name":"r2gb","desc":"Game Boy ESIL emulator with terminal display, input and audio","platforms":["unix"],"binary":false,"supported":true},{"name":"r2gg","desc":"Game Gear ESIL emulator with terminal display, input and audio","platforms":["unix"],"binary":false,"supported":true},{"name":"r2ghidra","desc":"Ghidra disassembler, analysis and decompiler plugins for radare2","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2ghidra-sleigh","desc":"Ghidra Sleigh processors for r2ghidra","platforms":["windows","unix"],"binary":false,"supported":true},{"name":"r2golf","desc":"Golf plugin to learn radare2 commands","platforms":["unix"],"binary":false,"supported":true},{"name":"r2graph","desc":"Recursive graph visualization for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2hermes","desc":"React Native aka Hermes Bytecode disassembler & decompiler plugin for r2","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2hexpat","desc":"ImHex pattern language (.hexpat) support for radare2 using r2js","platforms":["r2js"],"binary":true,"supported":true},{"name":"r2i","desc":"Indent code using radare2 style","platforms":["unix"],"binary":false,"supported":true},{"name":"r2iaito","desc":"Plugin to launch iaito reusing current radare2 session","platforms":["unix"],"binary":false,"supported":true},{"name":"r2jadx","desc":"JADX decompiler integration plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2k-linux","desc":"Linux kernel module for r2k IO plugin","platforms":["unix"],"binary":false,"supported":true},{"name":"r2k-linux-unstable","desc":"Unstable Linux kernel module for r2k","platforms":["unix"],"binary":false,"supported":true},{"name":"r2kaitai","desc":"r2kaitai command to list signatures and launch ksv","platforms":["unix"],"binary":false,"supported":true},{"name":"r2lldb","desc":"LLDB backend for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2lrn","desc":"Learning game for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2mcp","desc":"Model Context Protocol server for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2msdn","desc":"Annotate PE/COFF Windows function arguments for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2nes","desc":"NES 6502 emulator with screen and buttons","platforms":["unix"],"binary":false,"supported":true},{"name":"r2papi-py","desc":"Idiomatic high-level API on top of r2pipe for Python","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-cs","desc":"r2pipe API for C# and .NET","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-go","desc":"r2pipe API for Go","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-java","desc":"r2pipe API for Java","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-js","desc":"Node.js r2pipe module","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-ocaml","desc":"r2pipe API for OCaml","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-py","desc":"r2pipe API for Python","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-rb","desc":"r2pipe API for Ruby","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-ts","desc":"Renewed r2pipe module for Node.js in TypeScript","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-vala","desc":"r2pipe API for Vala and C-Glib","platforms":["unix"],"binary":false,"supported":true},{"name":"r2poke","desc":"GNU Poke integration with radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2premium","desc":"Fortune package for premium radare2 experience","platforms":["unix"],"binary":false,"supported":true},{"name":"r2r","desc":"Radare2 regression testing tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2rea","desc":"REA fork for local analysis with radare2 (CLI and MCP)","platforms":["linux","darwin"],"binary":true,"supported":true},{"name":"r2renef","desc":"[io] Renef IO plugin for radare2 - Dynamic Android Instrumentation","platforms":["unix"],"binary":false,"supported":true},{"name":"r2retdec","desc":"RetDec decompiler plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2retdec-cli","desc":"Use local open-source RetDec to decompile functions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2revng","desc":"rev.ng decompiler plugin for radare2 (pd:r)","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"r2rls","desc":"Radare2 releasing machinery","platforms":["unix"],"binary":false,"supported":true},{"name":"r2sarif","desc":"Import and export SARIF documents into radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2skel","desc":"Create skeletons for radare2 scripts and plugins","platforms":["unix"],"binary":false,"supported":true},{"name":"r2skills-dev","desc":"Radare2 Development Skills for Agentic Coding","platforms":["unix"],"binary":false,"supported":true},{"name":"r2sleigh","desc":"Sleigh-based analysis shell and Sleigh-to-r2il compiler","platforms":["unix"],"binary":false,"supported":true},{"name":"r2smt","desc":"SMT-assisted opaque-predicate deobfuscator for radare2 (MIT)","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2snow","desc":"Snowman decompiler integration with radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2svd","desc":"Load SVD description files into radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2taint","desc":"Static taint analysis for radare2 (x86, x64)","platforms":["unix"],"binary":false,"supported":true},{"name":"r2tama","desc":"Tamagotchi ESIL emulator","platforms":["unix"],"binary":false,"supported":true},{"name":"r2tox","desc":"Expose current shell in Tox","platforms":["unix"],"binary":false,"supported":true},{"name":"r2ucode","desc":"CPU microcode inspection plugins for radare2 (AMD)","platforms":["unix"],"binary":false,"supported":true},{"name":"r2unity","desc":"Unity IL2CPP metadata parser for radare2","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2wakare","desc":"Wakare trace integration for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2warp","desc":"Native radare2 plugin for the binary ninja's WARP signature format","platforms":["windows","unix"],"binary":true,"supported":true},{"name":"r2wars","desc":"r2wars game","platforms":["unix"],"binary":false,"supported":true},{"name":"r2webdev","desc":"Chrome webdev tools for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2wiki","desc":"Internal wiki for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r2wui","desc":"Native app for the radare2 Web UI","platforms":["unix"],"binary":false,"supported":true},{"name":"r2xsql","desc":"Virtual SQL Server for Analysis with Radare2","platforms":["windows","unix"],"binary":true,"supported":true},{"name":"r2yara","desc":"YARA plugin for radare2","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2zword","desc":"zword decompiler integration for radare2 (pdw)","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"r3c","desc":"3D interface for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"r4ge","desc":"Another r2-angr plugin","platforms":["unix"],"binary":false,"supported":true},{"name":"r4ghidra","desc":"Java-based radare2 rewrite for Ghidra","platforms":["unix"],"binary":false,"supported":true},{"name":"radare","desc":"Nostalgic edition of the original radare","platforms":["unix"],"binary":false,"supported":true},{"name":"radare2","desc":"Symlinked installation of radare2 from git","platforms":["unix"],"binary":false,"supported":true},{"name":"radeco","desc":"Radare decompiler in Rust","platforms":["unix"],"binary":false,"supported":true},{"name":"radius2","desc":"Fast symbolic execution with radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rarop","desc":"Graphical ROP chain builder using radare2 and r2pipe","platforms":["unix"],"binary":false,"supported":true},{"name":"reai-r2","desc":"RevEng.AI plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"redress","desc":"Tool for analyzing stripped Go binaries","platforms":["unix"],"binary":false,"supported":true},{"name":"renef","desc":"Dynamic instrumentation toolkit for Android ARM64","platforms":["unix"],"binary":false,"supported":true},{"name":"revng","desc":"rev.ng decompiler CLI","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"rl78","desc":"RL78 Renesas 8-bit architecture disassembler for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-csharp","desc":"C# scripting plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-duktape","desc":"Duktape JavaScript scripting plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-lua","desc":"Lua scripting plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-mujs","desc":"MuJS ES5 interpreter for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-perl","desc":"Perl scripting plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-python","desc":"Python scripting plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-qjs","desc":"QuickJS scripting plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-ruby","desc":"Ruby scripting plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-tcl","desc":"Script radare2 with TCL via rlang","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-tiny","desc":"QuickJS scripting plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-vlang","desc":"V language scripting plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-wren","desc":"Wren scripting plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-zforth","desc":"zForth scripting plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"rune","desc":"Radare symbolic execution in Rust","platforms":["unix"],"binary":false,"supported":true},{"name":"samurai","desc":"Ninja replacement in pure C","platforms":["unix"],"binary":false,"supported":true},{"name":"sbasm3","desc":"SB-Assembler Version 3 cross macro assembler","platforms":["unix"],"binary":false,"supported":true},{"name":"sdb","desc":"Simple string database command-line tool and library","platforms":["unix"],"binary":false,"supported":true},{"name":"shaser","desc":"SHA256 files database, server and storage management","platforms":["unix"],"binary":false,"supported":true},{"name":"sibyl","desc":"Sibyl function divination based on Miasm2","platforms":["unix"],"binary":false,"supported":true},{"name":"signapk","desc":"APK signing tool","platforms":["unix"],"binary":false,"supported":true},{"name":"simulavr","desc":"SimulAVR AVR simulator with GDB server","platforms":["unix"],"binary":false,"supported":true},{"name":"simulavr-old","desc":"SimulAVR AVR simulator with GDB server","platforms":["unix"],"binary":false,"supported":true},{"name":"skynet","desc":"SkyNet TWD AI","platforms":["unix"],"binary":false,"supported":true},{"name":"smali","desc":"Smali assembler","platforms":["unix"],"binary":false,"supported":true},{"name":"spp","desc":"Multi-syntax SPP text preprocessor","platforms":["unix"],"binary":false,"supported":true},{"name":"sqsh-tools","desc":"SquashFS utilities","platforms":["unix"],"binary":false,"supported":true},{"name":"ssdeep","desc":"ssdeep plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"ssdeep-lib","desc":"ssdeep library v2.13","platforms":["unix"],"binary":false,"supported":true},{"name":"swf","desc":"SWF/Flash disassembler for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"swig","desc":"SWIG compiler","platforms":["unix"],"binary":false,"supported":true},{"name":"syms2elf","desc":"Export recognized symbols to ELF symbol table","platforms":["unix"],"binary":false,"supported":true},{"name":"tcc","desc":"TinyCC compiler","platforms":["unix"],"binary":false,"supported":true},{"name":"tcl","desc":"TCL programming language","platforms":["unix"],"binary":false,"supported":true},{"name":"tiv","desc":"Text-image viewer","platforms":["unix"],"binary":false,"supported":true},{"name":"tk","desc":"TCL programming language","platforms":["unix"],"binary":false,"supported":true},{"name":"uncrustify","desc":"Uncrustify code beautifier","platforms":["unix"],"binary":false,"supported":true},{"name":"unicorn","desc":"Unicorn emulator plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"unicorn-lib","desc":"Unicorn emulation library","platforms":["unix"],"binary":false,"supported":true},{"name":"unzip-lzfse","desc":"Unzip fork with LZFSE support","platforms":["unix"],"binary":false,"supported":true},{"name":"v","desc":"V programming language compiler","platforms":["unix"],"binary":false,"supported":true},{"name":"vala","desc":"Vala compiler from git","platforms":["unix"],"binary":false,"supported":true},{"name":"valabind","desc":"Valabind tool for generating bindings from VAPI files","platforms":["unix"],"binary":false,"supported":true},{"name":"valgrind","desc":"Valgrind memory debugging and profiling tool","platforms":["unix"],"binary":false,"supported":true},{"name":"vapi","desc":"Vala API files for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"vasm","desc":"Portable and retargetable assembler","platforms":["unix"],"binary":false,"supported":true},{"name":"vc4","desc":"VC4/Raspberry Pi VideoCore4 plugin for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"vdexextractor","desc":"Verified DEX extractor from OAT files","platforms":["unix"],"binary":false,"supported":true},{"name":"vg","desc":"Simplified Vagrant","platforms":["unix"],"binary":false,"supported":true},{"name":"vtk","desc":"Vorland Toolkit","platforms":["unix"],"binary":false,"supported":true},{"name":"vtk-flight","desc":"V3D flight simulator for VTK","platforms":["unix"],"binary":false,"supported":true},{"name":"vtk-tender","desc":"VTK Tender, the terminal Blender","platforms":["unix"],"binary":false,"supported":true},{"name":"winapi","desc":"Get info about Windows functions","platforms":["unix"],"binary":false,"supported":true},{"name":"www-enyo","desc":"Enyo WebUI for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"www-m","desc":"Material WebUI for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"www-p","desc":"Panel WebUI for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"www-t","desc":"Tiled WebUI for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"wxwidgets","desc":"WxWidgets library from git","platforms":["unix"],"binary":false,"supported":true},{"name":"x86bea","desc":"X86 BeaEngine disassembler for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"x86iced","desc":"x86 disassembler plugin in Rust using iced","platforms":["unix"],"binary":false,"supported":true},{"name":"x86olly","desc":"X86 Olly assembler for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"x86tab","desc":"X86 Tab assembler for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"x86udis","desc":"X86 Udis86 disassembler for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"x86zyan","desc":"X86 Zyan disassembler for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"yara","desc":"Install YARA command-line tool and library from git","platforms":["windows","unix"],"binary":false,"supported":true},{"name":"yara-r2","desc":"Old radare2 module for YARA","platforms":["unix"],"binary":false,"supported":true},{"name":"yices","desc":"Yices lightweight SMT2 solver","platforms":["unix"],"binary":false,"supported":true},{"name":"z3","desc":"Z3 theorem prover","platforms":["unix"],"binary":false,"supported":true},{"name":"z80-nc","desc":"Z80 assembler and disassembler (non-GPL) for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"zig","desc":"Keep Zig toolchain up to date","platforms":["unix"],"binary":false,"supported":true},{"name":"zig-masm32","desc":"Get zignatures for MASM32 libraries","platforms":["unix"],"binary":false,"supported":true},{"name":"zigup","desc":"Keep Zig toolchain up to date","platforms":["unix"],"binary":false,"supported":true},{"name":"zpu","desc":"ZPU microprocessor assembly support for radare2","platforms":["unix"],"binary":false,"supported":true},{"name":"zword","desc":"Fast decompiler and reverse engineering engine (needs Rust 1.98)","platforms":["linux","darwin"],"binary":false,"supported":true}]</script><script type="text/plain" id="recipes">
-acr	Program	https://github.com/radareorg/acr
-adi	Program	https://github.com/crowell/ADI		make swift xcrun codesign
-agc	Plugin	https://github.com/radareorg/radare2-extras
-androguard	Program
-angr	Program	https://github.com/radare/radare2-extras
-apktool	Program
-armthumb	Plugin	https://github.com/radareorg/radare2-extras
-asahi	Plugin	https://github.com/radareorg/radare2-extras
-asciibird	Program	https://github.com/hamikm/AsciiBird/
-atombios	Plugin	https://github.com/radareorg/radare2-extras
-avarice	Program	https://github.com/raimue/avarice
-axml2xml	Program
-ba2	Plugin	https://github.com/radareorg/radare2-extras
-baksmali	Program
-baleful	Plugin	https://github.com/radareorg/radare2-extras
-bcl	Plugin	https://github.com/radareorg/radare2-extras
-bearssl	Program
-bin-md380fw	Plugin	https://github.com/radareorg/radare2-extras
-blackfin	Plugin	https://github.com/radareorg/radare2-extras
-blessr2	Plugin	https://github.com/radareorg/radare2-extras
-capstone-next	Library	https://github.com/capstone-engine/capstone
-capstone-v4	Library	https://github.com/capstone-engine/capstone
-capstone-v5	Library	https://github.com/capstone-engine/capstone
-cfabric	Program	https://github.com/lasarux/cfabric
-chita	Program	https://github.com/jpenalbae/chita
-clemency	Plugin	https://github.com/MaskRay/r2cLEMENCy
-decai	Plugin	https://github.com/radareorg/r2ai		curl
-dex2jar	Program
-dextra	Program
-dirtycow	Plugin	https://github.com/nowsecure/dirtycow
-dlang	Plugin	https://github.com/radareorg/radare2-extras
-dq	Plugin	https://github.com/radareorg/r2dq	r2frida
-dwarf-parser	Plugin	https://github.com/radareorg/radare2-extras
-dwarf-writer	Program	https://github.com/immunant/dwarf-writer		cargo rustc
-emscripten	Program	https://github.com/juj/emsdk.git
-esil2reil	Plugin	https://github.com/radareorg/radare2-extras
-esilburner	Plugin	https://github.com/mrmacete/r2scripts
-esilsolve	Plugin	https://github.com/radareorg/esilsolve	rlang-python
-evm	Plugin	https://github.com/radareorg/radare2-extras
-frida	Program
-fs-squash	Plugin	https://github.com/radareorg/radare2-extras
-ggpack	Plugin	https://github.com/mrmacete/r2-ggpack
-gguf	Plugin	https://github.com/radareorg/radare2-extras
-ghidra	Program
-ghidra-r2webserver	Plugin	https://github.com/radareorg/ghidra-r2web
-gmni	Program	https://git.sr.ht/~sircmpwn/gmni	bearssl
-gn	Program	https://gn.googlesource.com/gn
-gnuboy	Program	https://github.com/AlexOberhofer/SDL2-GNUBoy
-goresym	Plugin	https://github.com/hanemile/radare2-GoReSym
-groovy	Program
-gtkaml	Program	https://gtkaml.googlecode.com/svn/trunk
-hexagon	Plugin	https://github.com/radareorg/radare2-extras
-iaito	Program	https://github.com/radareorg/iaito
-ilspycmd	Program
-imcat	Program	https://github.com/stolk/imcat
-insert_dylib	Program	https://github.com/Tyilo/insert_dylib
-io-ewf	Plugin	https://github.com/radareorg/radare2-extras
-iometa	Program	https://github.com/Siguza/iometa
-ios-kernelcache	Plugin	https://github.com/mrmacete/r2-ios-kernelcache
-ipsw	Program	https://github.com/blacktop/ipsw
-iref	Program	https://github.com/radareorg/radare2-extras
-jadx	Program	https://github.com/skylot/jadx
-jaguar-gpu	Plugin	https://github.com/radareorg/radare2-extras
-java2dex	Program
-jtool	Program
-kaitai-struct-compiler	Program	https://github.com/kaitai-io/kaitai_struct
-keystone	Plugin	https://github.com/radareorg/radare2-extras	keystone-lib
-keystone-lib	Library	https://github.com/keystone-engine/keystone
-koboldcpp	Program	https://github.com/LostRuins/koboldcpp
-ksv	Program		kaitai-struct-compiler
-ldid2	Program	https://github.com/razum2um/ldid
-libdwarf	Library
-libmc7	Program	https://github.com/condret/r2-libmc7
-libuing	Library	https://github.com/libui-ng/libui-ng
-libuing-static	Library	https://github.com/libui-ng/libui-ng
-lief	Plugin	https://github.com/radareorg/radare2-extras
-llama.cpp	Program	https://github.com/ggerganov/llama.cpp		gcc make cmake
-llamafile	Program	https://github.com/Mozilla-Ocho/llamafile
-m32c	Plugin	https://github.com/radareorg/radare2-extras
-m68k-net	Plugin	https://github.com/radareorg/radare2-extras
-machoke	Program	https://github.com/conix-security/machoke
-mai	Program	https://github.com/trufae/mai
-mai-vim	Program	https://github.com/trufae/mai
-mc6809	Plugin	https://github.com/radareorg/radare2-extras
-md32	Plugin	https://github.com/radareorg/radare2-extras
-meson	Program		ninja
-metame	Program	https://github.com/a0rtega/metame		python3 cmake
-miasm	Library	https://github.com/trufae/miasm
-microblaze	Plugin	https://github.com/radareorg/radare2-extras
-mlc-llm	Program	https://github.com/mlc-ai/mlc-llm		gcc make cmake
-mn103	Plugin	https://github.com/radareorg/radare2-extras
-modality	Plugin	https://github.com/chase1635321/Modality
-msil	Plugin	https://github.com/radareorg/radare2-extras
-muon	Program	https://github.com/annacrombie/muon	samurai
-mzip	Program	https://github.com/trufae/mzip
-ninja	Program	https://github.com/ninja-build/ninja
-nios	Plugin	https://github.com/radareorg/radare2-extras
-os9	Plugin	https://github.com/thestr4ng3r/r2-os9.git
-pcap	Plugin	https://github.com/radareorg/radare2-extras
-pen	Program
-pickledec	Plugin	https://github.com/swoops/r2pickledec
-pimp	Plugin	https://github.com/radareorg/radare2-extras
-poke	Program
-ppcdisasm	Plugin	https://github.com/radareorg/radare2-extras
-psosvm	Plugin	https://github.com/radareorg/radare2-extras
-pwm	Plugin	https://github.com/radareorg/radare2-extras
-python	Program
-qjs	Plugin	https://github.com/radareorg/radare2-extras		git make pkg-config
-r0	Program	https://github.com/radareorg/r0
-r2-copilot	Program	https://github.com/darallium/r2-copilot
-r2-lua53	Plugin	https://github.com/radareorg/radare2-extras
-r2-symbol-importer	Program	https://github.com/urk0hx/r2-symbol-importer		python3 make
-r2addrline	Program	https://github.com/radareorg/radare2-extras
-r2afen	Plugin	https://github.com/radareorg/radare2-extras
-r2agent	Program	https://github.com/nitanmarcel/r2agent		gcc pkg-config
-r2ai	Plugin	https://github.com/radareorg/r2ai		gcc pkg-config
-r2ai-docker	Program	https://github.com/radareorg/r2ai
-r2analyze	Program
-r2angr	Program	https://github.com/radare/radare2-extras	angr
-r2angr-io	Plugin	https://github.com/radareorg/radare2-extras
-r2api-lua	Library	https://github.com/radareorg/radare2-bindings
-r2api-perl	Library	https://github.com/radareorg/radare2-bindings
-r2api-python	Library	https://github.com/radareorg/radare2-bindings
-r2api-python-ctypes	Library	https://github.com/radareorg/radare2-bindings
-r2api-python-swig	Library	https://github.com/radareorg/radare2-bindings
-r2api-vala	Library	https://github.com/radareorg/radare2-bindings
-r2apktool	Program
-r2au	Plugin	https://github.com/radare/radare2-extras
-r2b-lua	Library	https://github.com/radareorg/radare2-bindings
-r2book	Plugin	https://github.com/radareorg/radare2book
-r2com	Plugin	https://github.com/newlog/r2com
-r2commodore	Plugin	https://github.com/thestr4ng3r/r2commodore.git
-r2con	Other
-r2crash	Program	https://github.com/radareorg/radare2-extras
-r2d2	Plugin	https://github.com/dnakov/r2d2
-r2dec	Plugin	https://github.com/wargio/r2dec-js		gcc make ninja meson
-r2dec-duk	Plugin	https://github.com/wargio/r2dec-js		python3 gcc make
-r2decomp	Plugin	https://github.com/vlang/decomp	v	cc make pkg-config
-r2diaphora	Program
-r2discord	Plugin	https://github.com/kp1tal/r2discord
-r2docker	Other	https://github.com/radareorg/radare2
-r2docker-386	Other	https://github.com/radareorg/radare2
-r2docker-amd64	Other	https://github.com/radareorg/radare2
-r2docker-arm64	Other	https://github.com/radareorg/radare2
-r2docker-armv6	Other	https://github.com/radareorg/radare2
-r2docker-armv7	Other	https://github.com/radareorg/radare2
-r2docker-ppc64le	Other	https://github.com/radareorg/radare2
-r2docker-s390x	Other	https://github.com/radareorg/radare2
-r2doom	Plugin	https://github.com/radareorg/radare2-extras
-r2elisa	Program	https://github.com/radareorg/radare2-extras
-r2env	Program	https://github.com/radareorg/r2env
-r2fas	Plugin	https://github.com/hamidrezakp/r2fas		cargo rustc make pkg-config
-r2flutch	Program	https://github.com/as0ler/r2flutch	python-pip
-r2flutter	Plugin	https://github.com/radareorg/r2flutter
-r2forwiroh	Plugin	https://github.com/radareorg/radare2-extras		cc make pkg-config cargo rustc
-r2frida	Plugin	https://github.com/nowsecure/r2frida
-r2frida-codeshare	Plugin	https://github.com/nowsecure/r2frida
-r2frida-objection	Program	https://github.com/nowsecure/r2frida
-r2frida-precompiled	Plugin	https://github.com/nowsecure/r2frida
-r2garlic	Plugin	https://github.com/radareorg/r2garlic
-r2gb	Plugin	https://github.com/radareorg/radare2-extras	r2au
-r2gg	Plugin	https://github.com/radareorg/radare2-extras	r2au
-r2ghidra	Plugin	https://github.com/radareorg/r2ghidra	r2ghidra-sleigh=6.2.6
-r2ghidra-sleigh	Other			unzip
-r2golf	Plugin	https://github.com/0ki/r2lrn
-r2graph	Plugin	https://github.com/radareorg/radare2-extras
-r2hermes	Plugin	https://github.com/radareorg/r2hermes
-r2hexpat	Plugin	https://github.com/radareorg/r2hexpat	r2frida
-r2i	Program	https://github.com/radareorg/radare2
-r2iaito	Plugin	https://github.com/radareorg/iaito
-r2jadx	Plugin	https://github.com/radareorg/radare2-extras	jadx
-r2k-linux	Plugin	https://github.com/radareorg/radare2-extras
-r2k-linux-unstable	Program	https://github.com/leberus/r2k
-r2kaitai	Program	https://github.com/radareorg/radare2-extras	ksv
-r2lldb	Plugin	https://github.com/nowsecure/r2lldb
-r2lrn	Program	https://github.com/0ki/r2lrn
-r2mcp	Program	https://github.com/dnakov/radare2-mcp
-r2msdn	Plugin	https://github.com/securisec/r2msdn
-r2nes	Plugin	https://github.com/radareorg/radare2-extras	r2au
-r2papi-py	Library
-r2pipe-cs	Library	https://github.com/radareorg/radare2-r2pipe
-r2pipe-go	Library
-r2pipe-java	Library	https://github.com/radareorg/radare2-r2pipe
-r2pipe-js	Library
-r2pipe-ocaml	Library	https://github.com/fxfactorial/ocaml-radare2
-r2pipe-py	Library
-r2pipe-rb	Library
-r2pipe-ts	Library
-r2pipe-vala	Library	https://github.com/radareorg/radare2-r2pipe
-r2poke	Plugin	https://github.com/radare/radare2-extras
-r2premium	Program	https://github.com/condret/r2premium
-r2r	Program	https://github.com/radareorg/radare2-regressions
-r2rea	Program	https://github.com/trufae/r2rea		node npm
-r2renef	Plugin	https://github.com/ahmeth4n/r2renef
-r2retdec	Plugin	https://github.com/radareorg/r2retdec		cmake
-r2retdec-cli	Program	https://github.com/securisec/r2retdec
-r2revng	Plugin	https://github.com/radareorg/radare2-extras	revng
-r2rls	Program	https://github.com/radareorg/radare2-release
-r2sarif	Plugin	https://github.com/radareorg/r2sarif
-r2skel	Program	https://github.com/radareorg/radare2-skel
-r2skills-dev	Other	https://github.com/radareorg/radare2-skills
-r2sleigh	Program	https://github.com/0verflowme/r2sleigh		rustc cargo
-r2smt	Plugin	https://github.com/seifreed/r2SMT		rustc cargo make pkg-config cc
-r2snow	Plugin	https://github.com/radareorg/radare2-extras
-r2svd	Plugin	https://github.com/radareorg/radare2-extras
-r2taint	Program	https://github.com/radareorg/radare2-extras
-r2tama	Plugin	https://github.com/radareorg/radare2-extras	r2au
-r2tox	Program	https://github.com/radareorg/radare2-extras
-r2ucode	Plugin	https://github.com/radareorg/r2ucode		cc make pkg-config
-r2unity	Plugin	https://github.com/radareorg/r2unity
-r2wakare	Plugin	https://github.com/SiD3W4y/r2wakare
-r2warp	Plugin	https://github.com/radareorg/r2warp		rustc cargo
-r2wars	Program	https://github.com/radareorg/radare2-extras
-r2webdev	Program	https://github.com/radareorg/radare2-extras
-r2wiki	Plugin	https://github.com/securisec/r2wiki
-r2wui	Program	https://github.com/radareorg/radare2-webui
-r2xsql	Plugin	https://github.com/radareorg/r2xsql
-r2yara	Plugin	https://github.com/radareorg/r2yara	yara
-r2zword	Plugin	https://github.com/radareorg/radare2-extras	zword	cc make pkg-config
-r3c	Program	https://github.com/marioballano/r3
-r4ge	Plugin	https://github.com/gast04/r4ge
-r4ghidra	Program	https://github.com/radareorg/r4ghidra
-radare	Program	https://github.com/radareorg/radare
-radare2	Program	https://github.com/radareorg/radare2
-radeco	Program	https://github.com/radareorg/radeco
-radius2	Program	https://github.com/radareorg/radius2		rustc cargo cmake
-rarop	Program	https://github.com/jpenalbae/rarop
-reai-r2	Plugin	https://github.com/RevEngAI/reai-r2
-redress	Program	https://github.com/goretk/redress
-renef	Program	https://github.com/ahmeth4n/renef
-revng	Program	https://github.com/radareorg/radare2-extras
-rl78	Plugin	https://github.com/radareorg/radare2-extras
-rlang-csharp	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-duktape	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-lua	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-mujs	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-perl	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-python	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-qjs	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-ruby	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-tcl	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-tiny	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-vlang	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-wren	Plugin	https://github.com/radareorg/radare2-rlang
-rlang-zforth	Plugin	https://github.com/radareorg/radare2-rlang
-rune	Program	https://github.com/sushant94/rune
-samurai	Program	https://github.com/michaelforney/samurai
-sbasm3	Program	https://github.com/sbprojects/sbasm3
-sdb	Program	https://github.com/radareorg/sdb
-shaser	Program	https://github.com/radareorg/shaser
-sibyl	Program	https://github.com/cea-sec/Sibyl	miasm
-signapk	Program	https://github.com/techexpertize/SignApk
-simulavr	Program	https://github.com/Traumflug/simulavr
-simulavr-old	Program
-skynet	Program
-smali	Program
-spp	Program	https://github.com/radare/spp
-sqsh-tools	Program	https://github.com/Gottox/sqsh-tools		gcc meson ninja
-ssdeep	Plugin	https://github.com/radareorg/radare2-extras
-ssdeep-lib	Library	https://github.com/radareorg/radare2-extras
-swf	Plugin	https://github.com/radareorg/radare2-extras
-swig	Program	https://github.com/swig/swig
-syms2elf	Program	https://github.com/danigargu/ida-syms2elf
-tcc	Program	http://repo.or.cz/tinycc
-tcl	Program			gcc make
-tiv	Program	https://github.com/radare/tiv
-tk	Program		tcl	gcc make
-uncrustify	Program	https://github.com/uncrustify/uncrustify
-unicorn	Plugin	https://github.com/radareorg/radare2-extras	unicorn-lib
-unicorn-lib	Library	https://github.com/unicorn-engine/unicorn
-unzip-lzfse	Program	https://github.com/sskaje/unzip-lzfse
-v	Program	https://github.com/vlang/v
-vala	Program
-valabind	Program	https://github.com/radare/valabind	vala
-valgrind	Program
-vapi	Other	https://github.com/radareorg/radare2-bindings
-vasm	Program
-vc4	Plugin	https://github.com/radareorg/radare2-extras
-vdexextractor	Program	https://github.com/anestisb/vdexExtractor
-vg	Program
-vtk	Program	https://github.com/trufae/vtk	v
-vtk-flight	Program	https://github.com/trufae/v3d	vtk
-vtk-tender	Program	https://github.com/trufae/v3d	vtk
-winapi	Plugin
-www-enyo	Program	https://github.com/radareorg/radare2-webui
-www-m	Program	https://github.com/radareorg/radare2-webui
-www-p	Program	https://github.com/radareorg/radare2-webui
-www-t	Program	https://github.com/radareorg/radare2-webui
-wxwidgets	Library	https://github.com/wxWidgets/wxWidgets.git
-x86bea	Plugin	https://github.com/radareorg/radare2-extras
-x86iced	Plugin	https://github.com/radareorg/radare2-extras
-x86olly	Plugin	https://github.com/radareorg/radare2-extras
-x86tab	Plugin	https://github.com/radareorg/radare2-extras
-x86udis	Plugin	https://github.com/radareorg/radare2-extras
-x86zyan	Plugin	https://github.com/radareorg/radare2-extras
-yara	Program	https://github.com/VirusTotal/yara
-yara-r2	Plugin	https://github.com/Yara-Rules/r2yara
-yices	Program	http://github.com/SRI-CSL/yices2
-z3	Program	https://github.com/Z3Prover/z3
-z80-nc	Plugin	https://github.com/radareorg/radare2-extras
-zig	Program	https://github.com/marler8997/zigup	zigup
-zig-masm32	Other
-zigup	Program	https://github.com/marler8997/zigup
-zpu	Plugin	https://github.com/radareorg/radare2-extras
-zword	Program	https://github.com/sai2fast/zword		rustc cargo
+[{"name":"acr","desc":"ACR autoconf replacement","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"adi","desc":"SwiftUI disassembly and decompilation GUI for radare2","type":"Program","category":"Interfaces","platforms":["darwin"],"binary":false,"supported":true},{"name":"agc","desc":"AGC disassembly module for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"androguard","desc":"Androguard Android APK analysis tool","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"angr","desc":"Radare2 frontend for the angr binary analysis framework","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"apktool","desc":"APK decompiler and recompiler","type":"Program","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"armthumb","desc":"Tiny ARM Thumb disassembler for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"asahi","desc":"Disassembler plugin for Apple M1 GPU","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"asciibird","desc":"ASCII art Flappy Bird game","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"atombios","desc":"AtomBIOS disassembler and analyzer for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"avarice","desc":"Avarice AVR JTAG gdbserver bridge","type":"Program","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"axml2xml","desc":"AXML to XML converter","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"ba2","desc":"Beyond Architecture 2 disassembler plugin for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"baksmali","desc":"Baksmali DEX to smali converter","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"baleful","desc":"Baleful VM disassembler and analyzer for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"bcl","desc":"BaseCall DNA sequence disassembler and analyzer for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"bearssl","desc":"Command-line Gemini client","type":"Library","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"bin-md380fw","desc":"MD380 firmware loader for radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"blackfin","desc":"BlackFin architecture plugin for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"blessr2","desc":"Bless-based TUI for radare2","type":"Plugin","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"capstone-next","desc":"Capstone disassembler library (next branch)","type":"Library","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"capstone-v4","desc":"Capstone disassembler library v4","type":"Library","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"capstone-v5","desc":"Capstone disassembler library v5","type":"Library","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"cfabric","desc":"Fast C Fabric Compiler","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"chita","desc":"Exploiting helper tool","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"clemency","desc":"Radare2 plugin for cLEMENCy architecture","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"decai","desc":"LLM-based decompiler for radare2 using r2js","type":"Plugin","category":"Decompilers","platforms":["windows","unix"],"binary":false,"supported":true},{"name":"dex2jar","desc":"DEX to JAR converter","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"dextra","desc":"Dextra tool from Jonathan Levin","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"dirtycow","desc":"DirtyCOW exploit IO plugin for radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"dlang","desc":"D language symbol demangler plugin for radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"dq","desc":"Radare2 DQ-mpiler","type":"Plugin","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"dwarf-parser","desc":"DWARF parser library","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"dwarf-writer","desc":"Write reversing tool symbols into DWARF files","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"emscripten","desc":"Emscripten C/C++ compiler to asm.js/WASM","type":"Program","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"esil2reil","desc":"Convert ESIL expressions to REIL snippets","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"esilburner","desc":"Burn asm.emu results into comments (MIPS oriented)","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"esilsolve","desc":"Z3 theorem prover for symbolic execution with ESIL","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"evm","desc":"Ethereum VM disassembler, analyzer, IO and debugger plugins for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"frida","desc":"Frida dynamic instrumentation framework and tools","type":"Program","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"fs-squash","desc":"Read-only SquashFS filesystem support for radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"ggpack","desc":"Thimbleweed Park ggpack data file reader/editor for radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"gguf","desc":"GGUF binary parser for radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"ghidra","desc":"Ghidra reverse engineering suite","type":"Program","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"ghidra-r2webserver","desc":"Ghidra plugin for radare2 communication","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"gmni","desc":"Command-line Gemini client","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"gn","desc":"Generator for Ninja build files","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"gnuboy","desc":"Game Boy emulator","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"goresym","desc":"Import symbols from GoReSym into radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"groovy","desc":"Groovy programming language","type":"Program","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"gtkaml","desc":"GtkAml transpiler","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"hexagon","desc":"Hexagon QDSP6 analysis plugin for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"iaito","desc":"C++/Qt GUI for radare2","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"ilspycmd","desc":"DotNet Decompiler","type":"Program","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"imcat","desc":"Display PNG images in terminal","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"insert_dylib","desc":"Insert dylib into Mach-O for macOS","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"io-ewf","desc":"EWF forensic image loader for radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"iometa","desc":"Extract C++ class RTTI on ARM64 Darwin kernel","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"ios-kernelcache","desc":"iOS kernelcache loader for radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"ipsw","desc":"iOS/macOS research Swiss Army Knife","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"iref","desc":"Instruction reference manual command-line tool","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"jadx","desc":"JADX Java decompiler","type":"Program","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"jaguar-gpu","desc":"Jaguar GPU assembly support for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"java2dex","desc":"Java to DEX converter","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"jtool","desc":"Jtool from Jonathan Levin","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"kaitai-struct-compiler","desc":"Kaitai Struct compiler command-line tool","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"keystone","desc":"Keystone assembler plugins for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"keystone-lib","desc":"Keystone assembler library","type":"Library","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"koboldcpp","desc":"Language model server","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"ksv","desc":"Kaitai Struct visualizer","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"ldid2","desc":"LDID2 fork for signing iOS binaries","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"libdwarf","desc":"Libdwarf library from git","type":"Library","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"libmc7","desc":"MC7 bytecode disassembler for Siemens PLC","type":"Program","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"libuing","desc":"Libui-ng portable native GUI library for C","type":"Library","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"libuing-static","desc":"Libui-ng portable native GUI library for C (static)","type":"Library","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"lief","desc":"LIEF binary plugins for radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"llama.cpp","desc":"Advanced open-source language model implementation","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"llamafile","desc":"Distribute and run LLMs with a single file","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"m32c","desc":"M32C disassembler plugin from GNU binutils for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"m68k-net","desc":"M68K disassembler and analyzer for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"machoke","desc":"CFG-based fuzzy hash for malware classification","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"mai","desc":"My Artificial Intelligence Toolkit","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"mai-vim","desc":"Integrate Mai with Vim","type":"Plugin","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"mc6809","desc":"Motorola MC6809 disassembler for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"md32","desc":"Support for the MD32 architecture","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"meson","desc":"Meson build system for Ninja","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"metame","desc":"Metamorphic code engine for arbitrary executables","type":"Program","category":"Tools","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"miasm","desc":"Python reverse engineering framework","type":"Library","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"microblaze","desc":"MicroBlaze microprocessor assembly support for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"mlc-llm","desc":"Universal LLM deployment engine with ML compilation","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"mn103","desc":"Panasonic MN10300 / AM33 architecture plugin (GNU binutils opcode table)","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"modality","desc":"Plugin to integrate angr with radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"msil","desc":"MSIL disassembler for radare2 (work in progress)","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"muon","desc":"Pure C reimplementation of Meson","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"mzip","desc":"Minimal ZIP implementation with multiple compression algorithms","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"ninja","desc":"Ninja build system","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"nios","desc":"Altera Nios embedded processor disassembly support for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"os9","desc":"OS-9 module plugin for radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"pcap","desc":"PCAP packet capture file support for radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"pen","desc":"Pen TCP port load balancer and bouncer","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"pickledec","desc":"Pickle decompiler for radare2","type":"Plugin","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"pimp","desc":"Triton-based plugin for concolic execution in radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"poke","desc":"GNU Poke tool and library for r2poke","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"ppcdisasm","desc":"Tiny PowerPC disassembler plugin for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"psosvm","desc":"PSOSVM disassembler for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"pwm","desc":"Print world map command","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"python","desc":"Set up Python virtual environment for r2pm","type":"Program","category":"Languages","platforms":["windows","unix"],"binary":false,"supported":true},{"name":"qjs","desc":"QuickJS bytecode arch, assembler, pseudo and bin plugins","type":"Plugin","category":"Architectures","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"r0","desc":"Minimal hexadecimal editor and disassembler","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"r2-copilot","desc":"r2-copilot an MCP using r2pipe with focus on CTF challenges","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2-lua53","desc":"Lua 5.3 disassembler, analyzer and bin parser plugins for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"r2-symbol-importer","desc":"Import C types, function signatures and constants from headers","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2addrline","desc":"DWARF parser library","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2afen","desc":"Plugin to rename expressions in radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2agent","desc":"AI-powered reverse engineering assistant for radare2","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2ai","desc":"Native AI plugin for radare2","type":"Plugin","category":"Analysis","platforms":["windows","unix"],"binary":true,"supported":true},{"name":"r2ai-docker","desc":"Docker setup for r2ai","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2analyze","desc":"Connect radare2 with Intezer malware analysis platform","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2angr","desc":"Use ANGR decompiler in radare2","type":"Program","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"r2angr-io","desc":"ANGR IO plugin for radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-lua","desc":"Native Lua API bindings for radare2","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-perl","desc":"Native Perl API bindings for radare2","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-python","desc":"Native Python API bindings for radare2","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-python-ctypes","desc":"Native radare2 API bindings for Python using ctypes","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-python-swig","desc":"Native Python API bindings for radare2","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2api-vala","desc":"Vala interface files for radare2 libraries","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2apktool","desc":"APK decompiler alternative to apktool","type":"Program","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"r2au","desc":"Audio support for radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2b-lua","desc":"Native Lua SWIG bindings","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2book","desc":"Radare2 book as a plugin","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2com","desc":"COM object identification plugin for radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2commodore","desc":"CBM Basic support for radare2 (C64, VIC-20, PET, ...)","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2con","desc":"Official radare2 conference","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2crash","desc":"Crash log parser","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2d2","desc":"GPT-4 interface plugin for radare2","type":"Plugin","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"r2dec","desc":"Latest r2dec decompiler using QuickJS","type":"Plugin","category":"Decompilers","platforms":["windows","unix"],"binary":true,"supported":true},{"name":"r2dec-duk","desc":"Old r2dec decompiler using DukTape","type":"Plugin","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"r2decomp","desc":"V decompiler for x86-64 and ARM64 in radare2 (pd:vd)","type":"Plugin","category":"Decompilers","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"r2diaphora","desc":"Diaphora binary diffing tool for radare2","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2discord","desc":"Discord Rich Presence for radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker","desc":"Radare2 Docker image on Ubuntu","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-386","desc":"Radare2 Docker image on Debian i386","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-amd64","desc":"Radare2 Docker image on Debian amd64","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-arm64","desc":"Radare2 Docker image on Debian arm64","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-armv6","desc":"Radare2 Docker image on Debian armv6","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-armv7","desc":"Radare2 Docker image on Debian armv7","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-ppc64le","desc":"Radare2 Docker image on Debian ppc64le","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2docker-s390x","desc":"Radare2 Docker image on Debian s390x","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2doom","desc":"Doom port for radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2elisa","desc":"Conversational shell for radare2","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2env","desc":"Multiple radare2 environment tool","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2fas","desc":"FASM .fas symbolic debug information loader for radare2","type":"Plugin","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"r2flutch","desc":"Decrypt iOS applications using r2frida","type":"Program","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"r2flutter","desc":"Flutter and Dart support for radare2","type":"Plugin","category":"Analysis","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2forwiroh","desc":"Share r2 sessions over Forwiroh with r2fw","type":"Plugin","category":"Extensions","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"r2frida","desc":"Use Frida from radare2 via r2frida:// URI","type":"Plugin","category":"Debugging","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2frida-codeshare","desc":"r2js plugin to browse and inject Frida codeshare scripts","type":"Plugin","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"r2frida-objection","desc":"Use objection Frida scripts from r2frida","type":"Plugin","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"r2frida-precompiled","desc":"r2frida IO plugin","type":"Plugin","category":"Debugging","platforms":["windows","unix"],"binary":false,"supported":true},{"name":"r2garlic","desc":"Garlic DEX/Dalvik decompiler plugin for radare2","type":"Plugin","category":"Decompilers","platforms":["windows","unix"],"binary":true,"supported":true},{"name":"r2gb","desc":"Game Boy ESIL emulator with terminal display, input and audio","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2gg","desc":"Game Gear ESIL emulator with terminal display, input and audio","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2ghidra","desc":"Ghidra disassembler, analysis and decompiler plugins for radare2","type":"Plugin","category":"Decompilers","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2ghidra-sleigh","desc":"Ghidra Sleigh processors for r2ghidra","type":"Other","category":"Architectures","platforms":["windows","unix"],"binary":false,"supported":true},{"name":"r2golf","desc":"Golf plugin to learn radare2 commands","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2graph","desc":"Recursive graph visualization for radare2","type":"Plugin","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"r2hermes","desc":"React Native aka Hermes Bytecode disassembler & decompiler plugin for r2","type":"Plugin","category":"Decompilers","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2hexpat","desc":"ImHex pattern language (.hexpat) support for radare2 using r2js","type":"Plugin","category":"Analysis","platforms":["r2js"],"binary":true,"supported":true},{"name":"r2i","desc":"Indent code using radare2 style","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2iaito","desc":"Plugin to launch iaito reusing current radare2 session","type":"Plugin","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"r2jadx","desc":"JADX decompiler integration plugin for radare2","type":"Plugin","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"r2k-linux","desc":"Linux kernel module for r2k IO plugin","type":"Plugin","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"r2k-linux-unstable","desc":"Unstable Linux kernel module for r2k","type":"Plugin","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"r2kaitai","desc":"r2kaitai command to list signatures and launch ksv","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2lldb","desc":"LLDB backend for radare2","type":"Plugin","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"r2lrn","desc":"Learning game for radare2","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2mcp","desc":"Model Context Protocol server for radare2","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2msdn","desc":"Annotate PE/COFF Windows function arguments for radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2nes","desc":"NES 6502 emulator with screen and buttons","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2papi-py","desc":"Idiomatic high-level API on top of r2pipe for Python","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-cs","desc":"r2pipe API for C# and .NET","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-go","desc":"r2pipe API for Go","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-java","desc":"r2pipe API for Java","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-js","desc":"Node.js r2pipe module","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-ocaml","desc":"r2pipe API for OCaml","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-py","desc":"r2pipe API for Python","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-rb","desc":"r2pipe API for Ruby","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-ts","desc":"Renewed r2pipe module for Node.js in TypeScript","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2pipe-vala","desc":"r2pipe API for Vala and C-Glib","type":"Library","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"r2poke","desc":"GNU Poke integration with radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2premium","desc":"Fortune package for premium radare2 experience","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2r","desc":"Radare2 regression testing tools","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2rea","desc":"REA fork for local analysis with radare2 (CLI and MCP)","type":"Program","category":"Analysis","platforms":["linux","darwin"],"binary":true,"supported":true},{"name":"r2renef","desc":"[io] Renef IO plugin for radare2 - Dynamic Android Instrumentation","type":"Plugin","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"r2retdec","desc":"RetDec decompiler plugin for radare2","type":"Plugin","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"r2retdec-cli","desc":"Use local open-source RetDec to decompile functions","type":"Program","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"r2revng","desc":"rev.ng decompiler plugin for radare2 (pd:r)","type":"Plugin","category":"Decompilers","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"r2rls","desc":"Radare2 releasing machinery","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2sarif","desc":"Import and export SARIF documents into radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2skel","desc":"Create skeletons for radare2 scripts and plugins","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2skills-dev","desc":"Radare2 Development Skills for Agentic Coding","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2sleigh","desc":"Sleigh-based analysis shell and Sleigh-to-r2il compiler","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2smt","desc":"SMT-assisted opaque-predicate deobfuscator for radare2 (MIT)","type":"Plugin","category":"Analysis","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2snow","desc":"Snowman decompiler integration with radare2","type":"Plugin","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"r2svd","desc":"Load SVD description files into radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2taint","desc":"Static taint analysis for radare2 (x86, x64)","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2tama","desc":"Tamagotchi ESIL emulator","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r2tox","desc":"Expose current shell in Tox","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2ucode","desc":"CPU microcode inspection plugins for radare2 (AMD)","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"r2unity","desc":"Unity IL2CPP metadata parser for radare2","type":"Plugin","category":"Analysis","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2wakare","desc":"Wakare trace integration for radare2","type":"Plugin","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"r2warp","desc":"Native radare2 plugin for the binary ninja's WARP signature format","type":"Plugin","category":"Analysis","platforms":["windows","unix"],"binary":true,"supported":true},{"name":"r2wars","desc":"r2wars game","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"r2webdev","desc":"Chrome webdev tools for radare2","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"r2wiki","desc":"Internal wiki for radare2","type":"Plugin","category":"Extensions","platforms":["unix"],"binary":false,"supported":true},{"name":"r2wui","desc":"Native app for the radare2 Web UI","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"r2xsql","desc":"Virtual SQL Server for Analysis with Radare2","type":"Plugin","category":"Analysis","platforms":["windows","unix"],"binary":true,"supported":true},{"name":"r2yara","desc":"YARA plugin for radare2","type":"Plugin","category":"Analysis","platforms":["linux","darwin","windows"],"binary":true,"supported":true},{"name":"r2zword","desc":"zword decompiler integration for radare2 (pdw)","type":"Plugin","category":"Decompilers","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"r3c","desc":"3D interface for radare2","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"r4ge","desc":"Another r2-angr plugin","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"r4ghidra","desc":"Java-based radare2 rewrite for Ghidra","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"radare","desc":"Nostalgic edition of the original radare","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"radare2","desc":"Symlinked installation of radare2 from git","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"radeco","desc":"Radare decompiler in Rust","type":"Program","category":"Decompilers","platforms":["unix"],"binary":false,"supported":true},{"name":"radius2","desc":"Fast symbolic execution with radare2","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"rarop","desc":"Graphical ROP chain builder using radare2 and r2pipe","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"reai-r2","desc":"RevEng.AI plugin for radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"redress","desc":"Tool for analyzing stripped Go binaries","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"renef","desc":"Dynamic instrumentation toolkit for Android ARM64","type":"Program","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"revng","desc":"rev.ng decompiler CLI","type":"Program","category":"Decompilers","platforms":["linux","darwin"],"binary":false,"supported":true},{"name":"rl78","desc":"RL78 Renesas 8-bit architecture disassembler for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-csharp","desc":"C# scripting plugin for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-duktape","desc":"Duktape JavaScript scripting plugin for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-lua","desc":"Lua scripting plugin for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-mujs","desc":"MuJS ES5 interpreter for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-perl","desc":"Perl scripting plugin for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-python","desc":"Python scripting plugin for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-qjs","desc":"QuickJS scripting plugin for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-ruby","desc":"Ruby scripting plugin for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-tcl","desc":"Script radare2 with TCL via rlang","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-tiny","desc":"QuickJS scripting plugin for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-vlang","desc":"V language scripting plugin for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-wren","desc":"Wren scripting plugin for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rlang-zforth","desc":"zForth scripting plugin for radare2","type":"Plugin","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"rune","desc":"Radare symbolic execution in Rust","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"samurai","desc":"Ninja replacement in pure C","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"sbasm3","desc":"SB-Assembler Version 3 cross macro assembler","type":"Program","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"sdb","desc":"Simple string database command-line tool and library","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"shaser","desc":"SHA256 files database, server and storage management","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"sibyl","desc":"Sibyl function divination based on Miasm2","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"signapk","desc":"APK signing tool","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"simulavr","desc":"SimulAVR AVR simulator with GDB server","type":"Program","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"simulavr-old","desc":"SimulAVR AVR simulator with GDB server","type":"Program","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"skynet","desc":"SkyNet TWD AI","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"smali","desc":"Smali assembler","type":"Program","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"spp","desc":"Multi-syntax SPP text preprocessor","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"sqsh-tools","desc":"SquashFS utilities","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"ssdeep","desc":"ssdeep plugin for radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"ssdeep-lib","desc":"ssdeep library v2.13","type":"Library","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"swf","desc":"SWF/Flash disassembler for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"swig","desc":"SWIG compiler","type":"Program","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"syms2elf","desc":"Export recognized symbols to ELF symbol table","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"tcc","desc":"TinyCC compiler","type":"Program","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"tcl","desc":"TCL programming language","type":"Program","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"tiv","desc":"Text-image viewer","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"tk","desc":"TCL programming language","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"uncrustify","desc":"Uncrustify code beautifier","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"unicorn","desc":"Unicorn emulator plugin for radare2","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"unicorn-lib","desc":"Unicorn emulation library","type":"Library","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"unzip-lzfse","desc":"Unzip fork with LZFSE support","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"v","desc":"V programming language compiler","type":"Program","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"vala","desc":"Vala compiler from git","type":"Program","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"valabind","desc":"Valabind tool for generating bindings from VAPI files","type":"Program","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"valgrind","desc":"Valgrind memory debugging and profiling tool","type":"Program","category":"Debugging","platforms":["unix"],"binary":false,"supported":true},{"name":"vapi","desc":"Vala API files for radare2","type":"Other","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"vasm","desc":"Portable and retargetable assembler","type":"Program","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"vc4","desc":"VC4/Raspberry Pi VideoCore4 plugin for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"vdexextractor","desc":"Verified DEX extractor from OAT files","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"vg","desc":"Simplified Vagrant","type":"Program","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"vtk","desc":"Vorland Toolkit","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"vtk-flight","desc":"V3D flight simulator for VTK","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"vtk-tender","desc":"VTK Tender, the terminal Blender","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"winapi","desc":"Get info about Windows functions","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"www-enyo","desc":"Enyo WebUI for radare2","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"www-m","desc":"Material WebUI for radare2","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"www-p","desc":"Panel WebUI for radare2","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"www-t","desc":"Tiled WebUI for radare2","type":"Program","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"wxwidgets","desc":"WxWidgets library from git","type":"Library","category":"Interfaces","platforms":["unix"],"binary":false,"supported":true},{"name":"x86bea","desc":"X86 BeaEngine disassembler for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"x86iced","desc":"x86 disassembler plugin in Rust using iced","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"x86olly","desc":"X86 Olly assembler for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"x86tab","desc":"X86 Tab assembler for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"x86udis","desc":"X86 Udis86 disassembler for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"x86zyan","desc":"X86 Zyan disassembler for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"yara","desc":"Install YARA command-line tool and library from git","type":"Program","category":"Analysis","platforms":["windows","unix"],"binary":false,"supported":true},{"name":"yara-r2","desc":"Old radare2 module for YARA","type":"Plugin","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"yices","desc":"Yices lightweight SMT2 solver","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"z3","desc":"Z3 theorem prover","type":"Program","category":"Analysis","platforms":["unix"],"binary":false,"supported":true},{"name":"z80-nc","desc":"Z80 assembler and disassembler (non-GPL) for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"zig","desc":"Keep Zig toolchain up to date","type":"Program","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"zig-masm32","desc":"Get zignatures for MASM32 libraries","type":"Other","category":"Tools","platforms":["unix"],"binary":false,"supported":true},{"name":"zigup","desc":"Keep Zig toolchain up to date","type":"Program","category":"Languages","platforms":["unix"],"binary":false,"supported":true},{"name":"zpu","desc":"ZPU microprocessor assembly support for radare2","type":"Plugin","category":"Architectures","platforms":["unix"],"binary":false,"supported":true},{"name":"zword","desc":"Fast decompiler and reverse engineering engine (needs Rust 1.98)","type":"Program","category":"Decompilers","platforms":["linux","darwin"],"binary":false,"supported":true}]</script><script type="text/plain" id="recipes">
+acr	https://github.com/radareorg/acr
+adi	https://github.com/crowell/ADI		make swift xcrun codesign
+agc	https://github.com/radareorg/radare2-extras
+androguard
+angr	https://github.com/radare/radare2-extras
+apktool
+armthumb	https://github.com/radareorg/radare2-extras
+asahi	https://github.com/radareorg/radare2-extras
+asciibird	https://github.com/hamikm/AsciiBird/
+atombios	https://github.com/radareorg/radare2-extras
+avarice	https://github.com/raimue/avarice
+axml2xml
+ba2	https://github.com/radareorg/radare2-extras
+baksmali
+baleful	https://github.com/radareorg/radare2-extras
+bcl	https://github.com/radareorg/radare2-extras
+bearssl
+bin-md380fw	https://github.com/radareorg/radare2-extras
+blackfin	https://github.com/radareorg/radare2-extras
+blessr2	https://github.com/radareorg/radare2-extras
+capstone-next	https://github.com/capstone-engine/capstone
+capstone-v4	https://github.com/capstone-engine/capstone
+capstone-v5	https://github.com/capstone-engine/capstone
+cfabric	https://github.com/lasarux/cfabric
+chita	https://github.com/jpenalbae/chita
+clemency	https://github.com/MaskRay/r2cLEMENCy
+decai	https://github.com/radareorg/r2ai		curl
+dex2jar
+dextra
+dirtycow	https://github.com/nowsecure/dirtycow
+dlang	https://github.com/radareorg/radare2-extras
+dq	https://github.com/radareorg/r2dq	r2frida
+dwarf-parser	https://github.com/radareorg/radare2-extras
+dwarf-writer	https://github.com/immunant/dwarf-writer		cargo rustc
+emscripten	https://github.com/juj/emsdk.git
+esil2reil	https://github.com/radareorg/radare2-extras
+esilburner	https://github.com/mrmacete/r2scripts
+esilsolve	https://github.com/radareorg/esilsolve	rlang-python
+evm	https://github.com/radareorg/radare2-extras
+frida
+fs-squash	https://github.com/radareorg/radare2-extras
+ggpack	https://github.com/mrmacete/r2-ggpack
+gguf	https://github.com/radareorg/radare2-extras
+ghidra
+ghidra-r2webserver	https://github.com/radareorg/ghidra-r2web
+gmni	https://git.sr.ht/~sircmpwn/gmni	bearssl
+gn	https://gn.googlesource.com/gn
+gnuboy	https://github.com/AlexOberhofer/SDL2-GNUBoy
+goresym	https://github.com/hanemile/radare2-GoReSym
+groovy
+gtkaml	https://gtkaml.googlecode.com/svn/trunk
+hexagon	https://github.com/radareorg/radare2-extras
+iaito	https://github.com/radareorg/iaito
+ilspycmd
+imcat	https://github.com/stolk/imcat
+insert_dylib	https://github.com/Tyilo/insert_dylib
+io-ewf	https://github.com/radareorg/radare2-extras
+iometa	https://github.com/Siguza/iometa
+ios-kernelcache	https://github.com/mrmacete/r2-ios-kernelcache
+ipsw	https://github.com/blacktop/ipsw
+iref	https://github.com/radareorg/radare2-extras
+jadx	https://github.com/skylot/jadx
+jaguar-gpu	https://github.com/radareorg/radare2-extras
+java2dex
+jtool
+kaitai-struct-compiler	https://github.com/kaitai-io/kaitai_struct
+keystone	https://github.com/radareorg/radare2-extras	keystone-lib
+keystone-lib	https://github.com/keystone-engine/keystone
+koboldcpp	https://github.com/LostRuins/koboldcpp
+ksv		kaitai-struct-compiler
+ldid2	https://github.com/razum2um/ldid
+libdwarf
+libmc7	https://github.com/condret/r2-libmc7
+libuing	https://github.com/libui-ng/libui-ng
+libuing-static	https://github.com/libui-ng/libui-ng
+lief	https://github.com/radareorg/radare2-extras
+llama.cpp	https://github.com/ggerganov/llama.cpp		gcc make cmake
+llamafile	https://github.com/Mozilla-Ocho/llamafile
+m32c	https://github.com/radareorg/radare2-extras
+m68k-net	https://github.com/radareorg/radare2-extras
+machoke	https://github.com/conix-security/machoke
+mai	https://github.com/trufae/mai
+mai-vim	https://github.com/trufae/mai
+mc6809	https://github.com/radareorg/radare2-extras
+md32	https://github.com/radareorg/radare2-extras
+meson		ninja
+metame	https://github.com/a0rtega/metame		python3 cmake
+miasm	https://github.com/trufae/miasm
+microblaze	https://github.com/radareorg/radare2-extras
+mlc-llm	https://github.com/mlc-ai/mlc-llm		gcc make cmake
+mn103	https://github.com/radareorg/radare2-extras
+modality	https://github.com/chase1635321/Modality
+msil	https://github.com/radareorg/radare2-extras
+muon	https://github.com/annacrombie/muon	samurai
+mzip	https://github.com/trufae/mzip
+ninja	https://github.com/ninja-build/ninja
+nios	https://github.com/radareorg/radare2-extras
+os9	https://github.com/thestr4ng3r/r2-os9.git
+pcap	https://github.com/radareorg/radare2-extras
+pen
+pickledec	https://github.com/swoops/r2pickledec
+pimp	https://github.com/radareorg/radare2-extras
+poke
+ppcdisasm	https://github.com/radareorg/radare2-extras
+psosvm	https://github.com/radareorg/radare2-extras
+pwm	https://github.com/radareorg/radare2-extras
+python
+qjs	https://github.com/radareorg/radare2-extras		git make pkg-config
+r0	https://github.com/radareorg/r0
+r2-copilot	https://github.com/darallium/r2-copilot
+r2-lua53	https://github.com/radareorg/radare2-extras
+r2-symbol-importer	https://github.com/urk0hx/r2-symbol-importer		python3 make
+r2addrline	https://github.com/radareorg/radare2-extras
+r2afen	https://github.com/radareorg/radare2-extras
+r2agent	https://github.com/nitanmarcel/r2agent		gcc pkg-config
+r2ai	https://github.com/radareorg/r2ai		gcc pkg-config
+r2ai-docker	https://github.com/radareorg/r2ai
+r2analyze
+r2angr	https://github.com/radare/radare2-extras	angr
+r2angr-io	https://github.com/radareorg/radare2-extras
+r2api-lua	https://github.com/radareorg/radare2-bindings
+r2api-perl	https://github.com/radareorg/radare2-bindings
+r2api-python	https://github.com/radareorg/radare2-bindings
+r2api-python-ctypes	https://github.com/radareorg/radare2-bindings
+r2api-python-swig	https://github.com/radareorg/radare2-bindings
+r2api-vala	https://github.com/radareorg/radare2-bindings
+r2apktool
+r2au	https://github.com/radare/radare2-extras
+r2b-lua	https://github.com/radareorg/radare2-bindings
+r2book	https://github.com/radareorg/radare2book
+r2com	https://github.com/newlog/r2com
+r2commodore	https://github.com/thestr4ng3r/r2commodore.git
+r2con
+r2crash	https://github.com/radareorg/radare2-extras
+r2d2	https://github.com/dnakov/r2d2
+r2dec	https://github.com/wargio/r2dec-js		gcc make ninja meson
+r2dec-duk	https://github.com/wargio/r2dec-js		python3 gcc make
+r2decomp	https://github.com/vlang/decomp	v	cc make pkg-config
+r2diaphora
+r2discord	https://github.com/kp1tal/r2discord
+r2docker	https://github.com/radareorg/radare2
+r2docker-386	https://github.com/radareorg/radare2
+r2docker-amd64	https://github.com/radareorg/radare2
+r2docker-arm64	https://github.com/radareorg/radare2
+r2docker-armv6	https://github.com/radareorg/radare2
+r2docker-armv7	https://github.com/radareorg/radare2
+r2docker-ppc64le	https://github.com/radareorg/radare2
+r2docker-s390x	https://github.com/radareorg/radare2
+r2doom	https://github.com/radareorg/radare2-extras
+r2elisa	https://github.com/radareorg/radare2-extras
+r2env	https://github.com/radareorg/r2env
+r2fas	https://github.com/hamidrezakp/r2fas		cargo rustc make pkg-config
+r2flutch	https://github.com/as0ler/r2flutch	python-pip
+r2flutter	https://github.com/radareorg/r2flutter
+r2forwiroh	https://github.com/radareorg/radare2-extras		cc make pkg-config cargo rustc
+r2frida	https://github.com/nowsecure/r2frida
+r2frida-codeshare	https://github.com/nowsecure/r2frida
+r2frida-objection	https://github.com/nowsecure/r2frida
+r2frida-precompiled	https://github.com/nowsecure/r2frida
+r2garlic	https://github.com/radareorg/r2garlic
+r2gb	https://github.com/radareorg/radare2-extras	r2au
+r2gg	https://github.com/radareorg/radare2-extras	r2au
+r2ghidra	https://github.com/radareorg/r2ghidra	r2ghidra-sleigh=6.2.6
+r2ghidra-sleigh			unzip
+r2golf	https://github.com/0ki/r2lrn
+r2graph	https://github.com/radareorg/radare2-extras
+r2hermes	https://github.com/radareorg/r2hermes
+r2hexpat	https://github.com/radareorg/r2hexpat	r2frida
+r2i	https://github.com/radareorg/radare2
+r2iaito	https://github.com/radareorg/iaito
+r2jadx	https://github.com/radareorg/radare2-extras	jadx
+r2k-linux	https://github.com/radareorg/radare2-extras
+r2k-linux-unstable	https://github.com/leberus/r2k
+r2kaitai	https://github.com/radareorg/radare2-extras	ksv
+r2lldb	https://github.com/nowsecure/r2lldb
+r2lrn	https://github.com/0ki/r2lrn
+r2mcp	https://github.com/dnakov/radare2-mcp
+r2msdn	https://github.com/securisec/r2msdn
+r2nes	https://github.com/radareorg/radare2-extras	r2au
+r2papi-py
+r2pipe-cs	https://github.com/radareorg/radare2-r2pipe
+r2pipe-go
+r2pipe-java	https://github.com/radareorg/radare2-r2pipe
+r2pipe-js
+r2pipe-ocaml	https://github.com/fxfactorial/ocaml-radare2
+r2pipe-py
+r2pipe-rb
+r2pipe-ts
+r2pipe-vala	https://github.com/radareorg/radare2-r2pipe
+r2poke	https://github.com/radare/radare2-extras
+r2premium	https://github.com/condret/r2premium
+r2r	https://github.com/radareorg/radare2-regressions
+r2rea	https://github.com/trufae/r2rea		node npm
+r2renef	https://github.com/ahmeth4n/r2renef
+r2retdec	https://github.com/radareorg/r2retdec		cmake
+r2retdec-cli	https://github.com/securisec/r2retdec
+r2revng	https://github.com/radareorg/radare2-extras	revng
+r2rls	https://github.com/radareorg/radare2-release
+r2sarif	https://github.com/radareorg/r2sarif
+r2skel	https://github.com/radareorg/radare2-skel
+r2skills-dev	https://github.com/radareorg/radare2-skills
+r2sleigh	https://github.com/0verflowme/r2sleigh		rustc cargo
+r2smt	https://github.com/seifreed/r2SMT		rustc cargo make pkg-config cc
+r2snow	https://github.com/radareorg/radare2-extras
+r2svd	https://github.com/radareorg/radare2-extras
+r2taint	https://github.com/radareorg/radare2-extras
+r2tama	https://github.com/radareorg/radare2-extras	r2au
+r2tox	https://github.com/radareorg/radare2-extras
+r2ucode	https://github.com/radareorg/r2ucode		cc make pkg-config
+r2unity	https://github.com/radareorg/r2unity
+r2wakare	https://github.com/SiD3W4y/r2wakare
+r2warp	https://github.com/radareorg/r2warp		rustc cargo
+r2wars	https://github.com/radareorg/radare2-extras
+r2webdev	https://github.com/radareorg/radare2-extras
+r2wiki	https://github.com/securisec/r2wiki
+r2wui	https://github.com/radareorg/radare2-webui
+r2xsql	https://github.com/radareorg/r2xsql
+r2yara	https://github.com/radareorg/r2yara	yara
+r2zword	https://github.com/radareorg/radare2-extras	zword	cc make pkg-config
+r3c	https://github.com/marioballano/r3
+r4ge	https://github.com/gast04/r4ge
+r4ghidra	https://github.com/radareorg/r4ghidra
+radare	https://github.com/radareorg/radare
+radare2	https://github.com/radareorg/radare2
+radeco	https://github.com/radareorg/radeco
+radius2	https://github.com/radareorg/radius2		rustc cargo cmake
+rarop	https://github.com/jpenalbae/rarop
+reai-r2	https://github.com/RevEngAI/reai-r2
+redress	https://github.com/goretk/redress
+renef	https://github.com/ahmeth4n/renef
+revng	https://github.com/radareorg/radare2-extras
+rl78	https://github.com/radareorg/radare2-extras
+rlang-csharp	https://github.com/radareorg/radare2-rlang
+rlang-duktape	https://github.com/radareorg/radare2-rlang
+rlang-lua	https://github.com/radareorg/radare2-rlang
+rlang-mujs	https://github.com/radareorg/radare2-rlang
+rlang-perl	https://github.com/radareorg/radare2-rlang
+rlang-python	https://github.com/radareorg/radare2-rlang
+rlang-qjs	https://github.com/radareorg/radare2-rlang
+rlang-ruby	https://github.com/radareorg/radare2-rlang
+rlang-tcl	https://github.com/radareorg/radare2-rlang
+rlang-tiny	https://github.com/radareorg/radare2-rlang
+rlang-vlang	https://github.com/radareorg/radare2-rlang
+rlang-wren	https://github.com/radareorg/radare2-rlang
+rlang-zforth	https://github.com/radareorg/radare2-rlang
+rune	https://github.com/sushant94/rune
+samurai	https://github.com/michaelforney/samurai
+sbasm3	https://github.com/sbprojects/sbasm3
+sdb	https://github.com/radareorg/sdb
+shaser	https://github.com/radareorg/shaser
+sibyl	https://github.com/cea-sec/Sibyl	miasm
+signapk	https://github.com/techexpertize/SignApk
+simulavr	https://github.com/Traumflug/simulavr
+simulavr-old
+skynet
+smali
+spp	https://github.com/radare/spp
+sqsh-tools	https://github.com/Gottox/sqsh-tools		gcc meson ninja
+ssdeep	https://github.com/radareorg/radare2-extras
+ssdeep-lib	https://github.com/radareorg/radare2-extras
+swf	https://github.com/radareorg/radare2-extras
+swig	https://github.com/swig/swig
+syms2elf	https://github.com/danigargu/ida-syms2elf
+tcc	http://repo.or.cz/tinycc
+tcl			gcc make
+tiv	https://github.com/radare/tiv
+tk		tcl	gcc make
+uncrustify	https://github.com/uncrustify/uncrustify
+unicorn	https://github.com/radareorg/radare2-extras	unicorn-lib
+unicorn-lib	https://github.com/unicorn-engine/unicorn
+unzip-lzfse	https://github.com/sskaje/unzip-lzfse
+v	https://github.com/vlang/v
+vala
+valabind	https://github.com/radare/valabind	vala
+valgrind
+vapi	https://github.com/radareorg/radare2-bindings
+vasm
+vc4	https://github.com/radareorg/radare2-extras
+vdexextractor	https://github.com/anestisb/vdexExtractor
+vg
+vtk	https://github.com/trufae/vtk	v
+vtk-flight	https://github.com/trufae/v3d	vtk
+vtk-tender	https://github.com/trufae/v3d	vtk
+winapi
+www-enyo	https://github.com/radareorg/radare2-webui
+www-m	https://github.com/radareorg/radare2-webui
+www-p	https://github.com/radareorg/radare2-webui
+www-t	https://github.com/radareorg/radare2-webui
+wxwidgets	https://github.com/wxWidgets/wxWidgets.git
+x86bea	https://github.com/radareorg/radare2-extras
+x86iced	https://github.com/radareorg/radare2-extras
+x86olly	https://github.com/radareorg/radare2-extras
+x86tab	https://github.com/radareorg/radare2-extras
+x86udis	https://github.com/radareorg/radare2-extras
+x86zyan	https://github.com/radareorg/radare2-extras
+yara	https://github.com/VirusTotal/yara
+yara-r2	https://github.com/Yara-Rules/r2yara
+yices	http://github.com/SRI-CSL/yices2
+z3	https://github.com/Z3Prover/z3
+z80-nc	https://github.com/radareorg/radare2-extras
+zig	https://github.com/marler8997/zigup	zigup
+zig-masm32
+zigup	https://github.com/marler8997/zigup
+zpu	https://github.com/radareorg/radare2-extras
+zword	https://github.com/sai2fast/zword		rustc cargo
 </script><script>
 const stars =
 {
@@ -479,42 +479,42 @@ const stars =
 }
 ;
 const images = [
-"img/adi.png",
-"img/angr.svg",
-"img/decai.svg",
-"img/dq.png",
-"img/iaito.png",
-"img/ipsw.svg",
-"img/logo.png",
-"img/mai.png",
-"img/r2ai.png",
-"img/r2dec.png",
+"img/adi.jpg",
+"img/angr.jpg",
+"img/decai.jpg",
+"img/dq.jpg",
+"img/iaito.jpg",
+"img/ipsw.jpg",
+"img/logo.jpg",
+"img/mai.jpg",
+"img/r2ai.jpg",
+"img/r2dec.jpg",
 "img/r2doom.jpg",
-"img/r2flutter.png",
-"img/r2frida.png",
-"img/r2ghidra.png",
-"img/r2hermes.png",
+"img/r2flutter.jpg",
+"img/r2frida.jpg",
+"img/r2ghidra.jpg",
+"img/r2hermes.jpg",
 "img/r2hexpat.jpg",
-"img/r2mcp.png",
-"img/r2pipe.png",
-"img/r2renef.svg",
-"img/r2unity.png",
-"img/r2wars.png",
-"img/r2wui.png",
-"img/r4ghidra.png",
-"img/radare2.png",
-"img/radius2.png",
-"img/yara.png",
-"img/zword.png",
-"img/iaito_screenshots/kde-dark.png",
-"img/iaito_screenshots/kde-graph.png",
+"img/r2mcp.jpg",
+"img/r2pipe.jpg",
+"img/r2renef.jpg",
+"img/r2unity.jpg",
+"img/r2wars.jpg",
+"img/r2wui.jpg",
+"img/r4ghidra.jpg",
+"img/radare2.jpg",
+"img/radius2.jpg",
+"img/yara.jpg",
+"img/zword.jpg",
+"img/iaito/kde-dark.jpg",
+"img/iaito/kde-graph.jpg",
 ];
 const $ = selector => document.querySelector(selector);
 const packages = JSON.parse($('#packages').textContent);
 const recipes = new Map();
 for (const line of $('#recipes').textContent.split('\n')) {
-  const [name, kind, url, deps, needs] = line.split('\t');
-  if (name) recipes.set(name, {kind, url, deps, needs});
+  const [name, url, deps, needs] = line.split('\t');
+  if (name) recipes.set(name, {url, deps, needs});
 }
 const platformNames = {darwin:'macOS', windows:'Windows', linux:'Linux', unix:'Unix', r2js:'r2js'};
 const plugins = $('#plugins');
@@ -523,17 +523,7 @@ const featured = Object.keys(stars).filter(name => stars[name] === 5);
 const icons = new Map(images.filter(path => /^img\/[^/]+$/.test(path))
   .map(path => [path.slice(4, path.lastIndexOf('.')), path]));
 const aliases = {r2angr: 'angr', 'r2angr-io': 'angr', r2iaito: 'iaito', r2zword: 'zword', r2yara: 'yara'};
-// The r2pm search output has no category field.
-const categories = {
-  Decompilers: /decompil|pseudocode/i,
-  Debugging: /debug|frida|tracing|gdb|lldb|instrumentation/i,
-  Interfaces: /\b(gui|ui|tui|ide|qt)\b|frontend|user interface|visualiz/i,
-  Languages: /r2pipe|bindings?|language plugin|scripting/i,
-  Architectures: /disassembl|assembler|arch plugin|processor|cpu/i,
-  Analysis: /analy|yara|signature|symbol|pattern|emulat|parser|detection|\bai\b/i,
-  Extensions: /plugin|extension/i,
-  Tools: /./
-};
+const categories = [...new Set(packages.map(pkg => pkg.category).filter(Boolean))].sort();
 const search = $('input[type=search]');
 const sort = $('select');
 const dialog = $('dialog');
@@ -585,7 +575,7 @@ function details(pkg) {
   recipe.href = 'https://github.com/radareorg/radare2-pm/blob/master/db/' + encodeURIComponent(pkg.name);
   recipe.textContent = 'Package recipe ↗';
   panel.append(recipe);
-  for (const path of images.filter(path => path.startsWith('img/' + pkg.name + '_screenshots/')).sort()) {
+  for (const path of images.filter(path => path.startsWith('img/' + pkg.name + '/')).sort()) {
     const link = document.createElement('a');
     link.href = path;
     const img = new Image();
@@ -603,15 +593,14 @@ for (const pkg of packages) {
   const {name, desc} = pkg;
   Object.assign(pkg, recipes.get(name));
   pkg.text = (name + ' ' + desc).toLowerCase();
-  pkg.group = Object.keys(categories).find(key => categories[key].test(pkg.text));
-  if (name === 'dq') pkg.group = 'Decompilers';
+  pkg.type ||= 'Other';
   pkg.systems = (pkg.platforms || []).map(os => platformNames[os] || os).join(', ');
   pkg.rank = featured.includes(name) ? featured.indexOf(name) : featured.length;
   const card = pkg.card = $('#card').content.firstElementChild.cloneNode(true);
-  card.dataset.group = pkg.group;
+  card.dataset.group = pkg.category || '';
   // Prefer package-specific artwork, then the parent project's logo.
   const icon = icons.get(name) || icons.get(aliases[name] || name.split('-')[0]);
-  card.querySelector('use').setAttribute('href', '#' + pkg.group);
+  card.querySelector('use').setAttribute('href', '#' + (document.getElementById(pkg.category) ? pkg.category : 'Tools'));
   if (icon) {
     const img = new Image();
     img.alt = '';
@@ -628,9 +617,9 @@ for (const pkg of packages) {
   }
   card.querySelector('.open').textContent = name;
   card.querySelector('.open').onclick = () => details(pkg);
-  card.querySelector('small').textContent = pkg.group;
+  card.querySelector('small').textContent = pkg.category || 'Uncategorized';
   card.querySelector('p').textContent = desc;
-  card.querySelector('.kind').textContent = pkg.kind || 'Package';
+  card.querySelector('.kind').textContent = pkg.type;
   const systems = card.querySelector('.platforms');
   systems.title = pkg.systems;
   systems.setAttribute('aria-label', pkg.systems);
@@ -659,8 +648,8 @@ function render() {
   const types = [];
   if (plugins.checked) types.push('Plugin');
   if (programs.checked) types.push('Program');
-  const matches = packages.filter(pkg => (group === 'All' || pkg.group === group)
-    && (!types.length || types.includes(pkg.kind))
+  const matches = packages.filter(pkg => (group === 'All' || pkg.category === group)
+    && (!types.length || types.includes(pkg.type))
     && query.every(word => pkg.text.includes(word)));
   matches.sort((a, b) => {
     const az = a.name.localeCompare(b.name);
@@ -686,7 +675,7 @@ function render() {
     button.setAttribute('aria-pressed', button.textContent === group);
 }
 
-for (const category of ['All', ...Object.keys(categories)]) {
+for (const category of ['All', ...categories]) {
   const button = document.createElement('button');
   button.textContent = category;
   button.onclick = () => { group = category; render(); };
