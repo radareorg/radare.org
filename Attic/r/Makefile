@@ -6,18 +6,16 @@ REMOTE?=/tmp/www
 NODE=$(shell nodejs --help > /dev/null 2>&1 && echo nodejs || echo node)
 PAGES+=js/index.js
 
-all: node_modules
-	for a in ${PAGES} ; do $(NODE) pp.js $$a.tmpl ; done
+all: node_modules/.installed
+	set -e; for a in ${PAGES} ; do $(NODE) pp.js $$a.tmpl ; done
 	mv js/index.js.html js/index.js
 
-node_modules:
-	mkdir -p node_modules
-	npm install
+node_modules/.installed: package.json package-lock.json
+	npm ci
+	touch $@
 
-indent:
-	$(NODE) $(NBIN)/jsfmt -w pp.js
-	$(NODE) $(NBIN)/jsfmt -w js/index.js
-	$(NODE) $(NBIN)/js-beautify --type=css -r style.css 
+indent: node_modules/.installed
+	$(NBIN)/prettier --write pp.js js/index.js style.css
 
 pub up:
 	rsync -avz . ${REMOTE}

@@ -1,10 +1,20 @@
 var fs = require ("fs");
-var showdown = require ("showdown");
+var { marked } = require ("marked");
 
 function parseMarkdown(str) {
-  var dialect = ["Gruber", "Maruku"];
-  var conv = new showdown.Converter({tables: true});
-  return conv.makeHtml(str);
+  // Keep the archived site's heading anchors, including duplicate suffixes.
+  const counts = new Map();
+  const renderer = new marked.Renderer();
+  renderer.heading = function({ depth, text, tokens }) {
+    const slug = text.toLowerCase().replace(/\W/g, "");
+    const count = counts.get(slug) || 0;
+    counts.set(slug, count + 1);
+    const id = count ? slug + "-" + count : slug;
+    return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+  };
+  // Separate raw HTML blocks so Markdown resumes after each example.
+  str = str.replace(/\t/g, "    ").replace(/^<pre /gm, "\n<pre ").replace(/^<\/div>$/gm, "</div>\n");
+  return marked.parse(str, { renderer });
 }
 
 var Vars = {
