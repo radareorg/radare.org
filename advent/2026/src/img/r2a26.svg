@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 853 1280" width="853" height="1280">
+  <title>r2 Advent Calendar — Layout</title>
+
+  <!-- palette
+       dark bg   #16130f
+       parchment #ecd9b0
+       red       #b8442f
+  -->
+
+  <!-- background -->
+  <rect x="0" y="0" width="853" height="1280" fill="#16130f"/>
+
+  <!-- outer parchment frame -->
+  <rect x="5" y="5" width="843" height="1270" fill="none" stroke="#ecd9b0" stroke-width="10"/>
+
+  <!-- ===== header ===== -->
+  <!-- RADARE2 -->
+  <text x="413" y="132" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900"
+        font-size="104" letter-spacing="6" fill="#ecd9b0" textLength="600" lengthAdjust="spacingAndGlyphs">RADARE2</text>
+
+  <!-- prompt top right -->
+  <text x="762" y="102" text-anchor="middle" font-family="Courier New, Courier, monospace" font-weight="bold"
+        font-size="42" fill="#ecd9b0">r2&gt;</text>
+
+  <!-- red banner -->
+  <rect x="150" y="152" width="520" height="62" rx="4" fill="#b8442f"/>
+  <text x="410" y="194" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900"
+        font-size="29" letter-spacing="3" fill="#1a130e">CALENDARI D&#8217;ADVENT</text>
+
+  <!-- header/grid divider -->
+  <line x1="40" y1="236" x2="815" y2="236" stroke="#ecd9b0" stroke-width="3" opacity="0.9"/>
+
+  <!-- ===== 24 slots: 4 cols x 6 rows ===== -->
+  <g stroke="#ecd9b0" stroke-width="3" fill="none" opacity="0.95">
+    <!-- vertical cell dividers -->
+    <line x1="40"  y1="236" x2="40"  y2="1272"/>
+    <line x1="236" y1="236" x2="236" y2="1272"/>
+    <line x1="429" y1="236" x2="429" y2="1272"/>
+    <line x1="622" y1="236" x2="622" y2="1272"/>
+    <line x1="815" y1="236" x2="815" y2="1272"/>
+    <!-- horizontal dividers -->
+    <line x1="40" y1="396" x2="815" y2="396"/>
+    <line x1="40" y1="564" x2="815" y2="564"/>
+    <line x1="40" y1="728" x2="815" y2="728"/>
+    <line x1="40" y1="882" x2="815" y2="882"/>
+    <line x1="40" y1="1038" x2="815" y2="1038"/>
+    <line x1="40" y1="1272" x2="815" y2="1272"/>
+  </g>
+
+  <!-- slot numbers (top-left of each cell) -->
+  <g font-family="Courier New, Courier, monospace" font-weight="bold" font-size="30" fill="#ecd9b0">
+    <!-- row 1 -->
+    <text x="52"  y="270">1</text>
+    <text x="248" y="270">2</text>
+    <text x="441" y="270">3</text>
+    <text x="634" y="270">4</text>
+    <!-- row 2 -->
+    <text x="52"  y="430">5</text>
+    <text x="248" y="430">6</text>
+    <text x="441" y="430">7</text>
+    <text x="634" y="430">8</text>
+    <!-- row 3 -->
+    <text x="52"  y="598">9</text>
+    <text x="248" y="598">10</text>
+    <text x="441" y="598">11</text>
+    <text x="634" y="598">12</text>
+    <!-- row 4 -->
+    <text x="52"  y="762">13</text>
+    <text x="248" y="762">14</text>
+    <text x="441" y="762">15</text>
+    <text x="634" y="762">16</text>
+    <!-- row 5 -->
+    <text x="52"  y="916">17</text>
+    <text x="248" y="916">18</text>
+    <text x="441" y="916">19</text>
+    <text x="634" y="916">20</text>
+    <!-- row 6 -->
+    <text x="52"  y="1072">21</text>
+    <text x="248" y="1072">22</text>
+    <text x="441" y="1072">23</text>
+    <text x="634" y="1072">24</text>
+  </g>
+</svg>

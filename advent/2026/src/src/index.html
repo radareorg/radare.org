@@ -1,0 +1,44 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="generator" content="make.v">
+<title>R2 Advent Calendar</title>
+<style>
+${css}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <button class="banner" id="banner" type="button" aria-label="R2 Advent Calendar, reset tiles">
+      <span class="banner-wide" aria-hidden="true"></span>
+      <span class="banner-compact" aria-hidden="true"></span>
+    </button>
+    <p class="hint">h j k l to move &middot; click, enter or space to open &middot; esc to close &middot; tap title or r to reset</p>
+  </header>
+
+  <section class="grid" id="grid" aria-label="Advent calendar">
+    <section class="talk" id="talk" aria-labelledby="talk-title" hidden>
+      <pre class="talk-top" aria-hidden="true"></pre>
+      <div class="talk-body"></div>
+      <pre class="talk-bottom" aria-hidden="true"></pre>
+    </section>
+  </section>
+
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <noscript>
+    <p class="hint">this calendar needs javascript enabled.</p>
+  </noscript>
+</main>
+
+<script>
+${calendar_js}
+</script>
+<script>
+${js}
+</script>
+</body>
+</html>
+
